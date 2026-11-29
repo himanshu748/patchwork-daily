@@ -130,7 +130,7 @@ const serverHttp = createServer(async (req, res) => {
     if (extname(name) === '.html') {
       body = String(body)
         .replace('<script type="module"', '<script src="/preview-context.js"></script><script type="module"')
-        .replace(/<body([^>]*)>/, `<body$1><div style="position:fixed;z-index:10;right:8px;bottom:8px;padding:4px 8px;background:#315c9c;color:white;font:12px sans-serif">Local preview: simulated Reddit data</div>`);
+        .replace(/<body([^>]*)>/, `<body$1><div style="position:fixed;z-index:10;right:8px;bottom:8px;pointer-events:none;padding:4px 8px;background:#315c9c;color:white;font:12px sans-serif">Local preview: simulated Reddit data</div>`);
     }
     res.writeHead(200, { 'content-type': types[extname(name)] ?? 'application/octet-stream' });
     res.end(body);
