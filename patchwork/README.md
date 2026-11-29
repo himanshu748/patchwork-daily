@@ -54,6 +54,12 @@ and full-client compressed JavaScript budgets. See the
 [verification record](docs/verification.md) for exact results and for the
 scope of earlier browser checks. These checks require no Reddit login.
 
+Run `npm run preview` for a browser preview at `http://localhost:5191`. Open
+`splash.html` or `game.html`. It serves the built client with the real API
+routes over in-memory Redis, a fixed simulated signed-in user and a generated
+local mosaic. The page is labelled `Local preview: simulated Reddit data`. It
+needs no Reddit login and is not part of the Devvit server bundle.
+
 ## Judge access and owner playtest
 
 Patchwork is unpublished. The

@@ -279,7 +279,7 @@ export function EndCard(props: {
             )}
             {flair !== null && (
               <label className="toggle t-s">
-                <input type="checkbox" checked={flair} onChange={(e) => void toggleFlair(e.currentTarget.checked)} />
+                <span className="checkhit"><input type="checkbox" checked={flair} onChange={(e) => void toggleFlair(e.currentTarget.checked)} /><span className="checkvis" aria-hidden="true" /></span>
                 Show streak flair
               </label>
             )}

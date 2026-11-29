@@ -17,7 +17,8 @@
     "prettier": "prettier --write .",
     "pretest": "npm run lint",
     "test": "vitest --run",
-    "test:types": "tsc --build"
+    "test:types": "tsc --build",
+    "preview": "npm run build && node tools/preview.mjs"
   },
   "dependencies": {
     "@devvit/analytics": "0.15.4",
