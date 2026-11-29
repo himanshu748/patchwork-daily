@@ -14,7 +14,7 @@ it.each([
   { type: 'pointercancel', action: 'cancelPress', shouldFocus: false },
 ])('updates actual focus only when the pointer gesture ends with $type', ({ type, action, shouldFocus }) => {
   const dispatch = vi.fn();
-  // eslint-disable-next-line react-hooks/rules-of-hooks -- The mocked hooks let the input handlers run without a DOM.
+  // The mocked hooks let the input handlers run without a DOM.
   const { gridProps } = useCellInput(5, dispatch, { disabled: false, onInput: vi.fn() });
   const focus = vi.fn();
   const querySelector = vi.fn(() => ({ focus }));

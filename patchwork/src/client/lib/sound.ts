@@ -1,6 +1,7 @@
 export interface SoundPlayer {
   readonly enabled: boolean;
   setEnabled(on: boolean): void;
+  onVisibilityChange(): void;
   playStitch(): void;
 }
 
@@ -11,13 +12,12 @@ export function createSoundPlayer(): SoundPlayer {
 
   const warn = (e: unknown): void => console.warn('Sound unavailable', e);
 
-  document.addEventListener('visibilitychange', () => {
-    if (!ctx) return;
-    if (document.visibilityState === 'hidden') ctx.suspend().catch(warn);
-    else if (enabled) ctx.resume().catch(warn);
-  });
-
   return {
+    onVisibilityChange() {
+      if (!ctx) return;
+      if (document.visibilityState === 'hidden') ctx.suspend().catch(warn);
+      else if (enabled) ctx.resume().catch(warn);
+    },
     get enabled() {
       return enabled;
     },
