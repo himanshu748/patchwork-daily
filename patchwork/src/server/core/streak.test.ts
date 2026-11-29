@@ -44,9 +44,11 @@ async function scoredStitch(u: string, d: DayKey, at: number): Promise<{ returnN
 // Feature: patchwork-daily-mosaic, Property 41: `return_next_day` fires once
 test('Property 41: returnNextDay fires exactly in the scoring response after a played previous day', async () => {
   await seedWeek();
+  let nextUserId = 0;
   await fc.assert(
-    fc.asyncProperty(fc.array(fc.boolean(), { minLength: 8, maxLength: 8 }), fc.integer({ min: 0, max: 10_000 }), async (plays, salt) => {
-      const u = `t2_streak_${salt}_${plays.map((p) => (p ? '1' : '0')).join('')}`;
+    fc.asyncProperty(fc.array(fc.boolean(), { minLength: 8, maxLength: 8 }), async (plays) => {
+      // Generated examples and shrink attempts share the same Redis instance.
+      const u = `t2_streak_${nextUserId++}`;
       const played: DayKey[] = [];
       for (let i = 0; i < WEEK.length; i++) {
         if (!plays[i]) continue;
