@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useId, useMemo, useReducer, useRef, useState } from 'react';
 import { showLoginPrompt } from '@devvit/web/client';
 import type { SubmitAccepted, SubmitResponse, TileWire } from '../../shared/api';
 import type { Clues } from '../../shared/clues';
@@ -130,11 +130,20 @@ export function PlayScreen(props: {
     [session.kind, session.dayKey, tile.gen, tile.index, size, unlock, onAccepted],
   );
 
+  const submitSolved = useEffectEvent((cells: Uint8Array) => {
+    void submit(encodeGrid(cells as unknown as ArrayLike<CellState>), cells);
+  });
   useEffect(() => {
-    if (state.submit && !submitting) void submit(encodeGrid(state.cells as unknown as ArrayLike<CellState>), state.cells);
-    // Fires once per completed grid: `submit` locks the state until the request settles.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.submit]);
+    if (!state.submit) return;
+    // The reducer locks these cells. A discarded effect must never submit them.
+    let active = true;
+    queueMicrotask(() => {
+      if (active) submitSolved(state.cells);
+    });
+    return () => {
+      active = false;
+    };
+  }, [state.submit, state.cells]);
 
   const onNoticeAction = (): void => {
     if (!notice) return;

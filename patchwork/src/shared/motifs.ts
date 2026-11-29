@@ -194,7 +194,7 @@ function drawTessellation(id: string, ctx: DrawCtx): void {
   const half = side / 2;
   for (let r = 0; r < side; r++) {
     for (let c = 0; c < side; c++) {
-      let role = 0;
+      let role: number;
       switch (id) {
         case 'chevron': {
           const dc = c < half ? half - 1 - c : c - half;

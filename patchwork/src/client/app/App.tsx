@@ -39,7 +39,14 @@ function firstPracticeOpen(dayKey: string): boolean {
 
 export function App(props: { readonly initialAssign: Promise<ClientResult<AssignResponse>> }) {
   const [view, setView] = useState<View>({ screen: 'loading' });
-  const sound = useMemo(createSoundPlayer, []);
+  const [sound] = useState(createSoundPlayer);
+  useEffect(() => {
+    document.addEventListener('visibilitychange', sound.onVisibilityChange);
+    return () => {
+      document.removeEventListener('visibilitychange', sound.onVisibilityChange);
+      sound.setEnabled(false);
+    };
+  }, [sound]);
   const [soundOn, setSoundOn] = useState(false);
   const ids = useRef(0);
   const post = useMemo(() => {

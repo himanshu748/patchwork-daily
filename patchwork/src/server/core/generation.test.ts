@@ -72,7 +72,7 @@ test('Property 61: a failed switch leaves the previous generation and every reco
   // Learn the command count of one clean switch.
   const learnDay = freshDay();
   await seedDay(learnDay);
-  let mark = inst.log.length;
+  const mark = inst.log.length;
   await switchGeneration(learnDay, 'regenerate');
   const switchCmds = inst.log.length - mark;
   expect(switchCmds).toBeGreaterThan(3);

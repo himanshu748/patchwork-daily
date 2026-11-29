@@ -27,6 +27,7 @@ test('credits example: 64 first stitchers, helper order, expired helper data and
   await redis.hSet(K.first(D, 0), first);
   await redis.zAdd(K.helpers(D), { member: 't2_slow', score: 3 * HELP_UNIT + 10 });
   await redis.zAdd(K.helpers(D), { member: 't2_fast', score: 3 * HELP_UNIT + 20 });
+  await redis.zAdd(K.helpers(D), { member: 't2_fast_twin', score: 3 * HELP_UNIT + 20 });
   await redis.zAdd(K.helpers(D), { member: 't2_helper_missing', score: 4 * HELP_UNIT });
 
   const res = await readCredits(D);
@@ -35,8 +36,8 @@ test('credits example: 64 first stitchers, helper order, expired helper data and
   expect(res.credits.firstStitchers).toHaveLength(64);
   expect(res.credits.firstStitchers.map((x) => x.tile)).toEqual(Array.from({ length: 64 }, (_, i) => i));
   expect(res.credits.firstStitchers[7]?.name).toBeNull();
-  expect(res.credits.topHelpers.map((x) => x.name)).toEqual([null, 'name_fast', 'name_slow']);
-  expect(res.credits.topHelpers.map((x) => x.helpCount)).toEqual([4, 3, 3]);
+  expect(res.credits.topHelpers.map((x) => x.name)).toEqual([null, 'name_fast_twin', 'name_fast', 'name_slow']);
+  expect(res.credits.topHelpers.map((x) => x.helpCount)).toEqual([4, 3, 3, 3]);
   expect(res.credits.helpersExpired).toBe(false);
 
   await redis.del(K.helpers(D));
@@ -93,7 +94,10 @@ test('Property 29: credits order, lookup failure and helper ordering hold for co
         const id = firstIds[entry.tile] as string;
         expect(entry.name).toBe(id.endsWith('_missing') ? null : `name_${id.slice(3)}`);
       }
-      const expected = rows.slice().sort((a, b) => b.score - a.score).slice(0, 10);
+      // Reverse rank uses reverse byte order for members with identical scores.
+      const expected = rows.slice()
+        .sort((a, b) => b.score - a.score || Buffer.compare(Buffer.from(b.id), Buffer.from(a.id)))
+        .slice(0, 10);
       expect(res.credits.topHelpers.map((x) => x.helpCount)).toEqual(expected.map((x) => x.count));
       expect(res.credits.topHelpers.map((x) => x.name)).toEqual(
         expected.map((x) => (x.id.endsWith('_missing') ? null : `name_${x.id.slice(3)}`)),
