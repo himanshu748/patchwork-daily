@@ -236,4 +236,14 @@ describe('repository checks', () => {
     expect(json.post?.entrypoints?.default).toEqual({ entry: 'splash.html', inline: true, height: 'tall' });
     expect(json.post?.entrypoints?.game?.entry).toBe('game.html');
   });
+
+  it('keeps the local preview harness outside the Devvit server inputs', () => {
+    expect((pkg.scripts as Record<string, string>).preview).toBe('npm run build && node tools/preview.mjs');
+    for (const file of walk(join(ROOT, 'src/server')).filter((f) => f.endsWith('.ts'))) {
+      const text = readFileSync(file, 'utf8');
+      expect(text, rel(file)).not.toContain('Local preview: simulated Reddit data');
+      expect(text, rel(file)).not.toContain('tools/preview');
+      expect(text, rel(file)).not.toContain('preview-context');
+    }
+  });
 });

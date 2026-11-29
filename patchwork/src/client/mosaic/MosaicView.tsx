@@ -58,7 +58,7 @@ export function MosaicView(props: {
         </p>
       )}
       <label className="toggle t-s">
-        <input type="checkbox" checked={heat} onChange={(e) => setHeat(e.currentTarget.checked)} />
+        <span className="checkhit"><input type="checkbox" checked={heat} onChange={(e) => setHeat(e.currentTarget.checked)} /><span className="checkvis" aria-hidden="true" /></span>
         Heat overlay
       </label>
       {heat && (
