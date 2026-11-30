@@ -147,6 +147,14 @@
   }
 }
 
+.play-first-move {
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+  padding: 0 var(--space-1);
+  text-align: center;
+}
+
 .play-notice {
   display: flex;
   flex-direction: column;
