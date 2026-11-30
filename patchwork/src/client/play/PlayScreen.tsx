@@ -250,6 +250,8 @@ export function PlayScreen(props: {
         </div>
       </div>
 
+      {!cells.includes(1) && <p className="play-first-move t-s">{TEXT.firstMove}</p>}
+
       <div className="play-notice" role="status" aria-live="polite">
         {notice && (
           <>

@@ -18,6 +18,7 @@ export const TEXT = {
   scoreUnavailable: 'Score could not be computed for this solve.',
   dayEnded: 'This day ended before your solve, so it was not scored.',
   newPuzzle: 'A new puzzle is ready.',
+  firstMove: 'Fill the squares the row and column numbers describe. Tap a square to fill it, or switch to Mark X to rule one out.',
   unavailable: 'Unavailable',
   somethingWrong: 'Something went wrong.',
 } as const;
