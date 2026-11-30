@@ -5,6 +5,14 @@ Patchwork is a daily cooperative nonogram built as a
 contains one hidden 8×8 mosaic of 64 tiles. A player solves one tile from its row
 and column clues to reveal that part of the shared image.
 
+## Status
+
+On 2026-11-30 the app was registered as `patchwork-daily` and privately uploaded as v0.0.1. The app page is https://developers.reddit.com/apps/patchwork-daily and the private playtest subreddit is https://www.reddit.com/r/patchwork_daily_dev .
+
+The install trigger created the post "Day 1 · Orchard Flying Geese" at 03:18 UTC: https://www.reddit.com/r/patchwork_daily_dev/comments/1y8xh5z/ . In the real webview the owner account was assigned a 5 by 5 tile with row clues 0 0 1 1 3 and column clues 0 0 1 1 3, and the first-move instruction was visible. Filling the five correct squares was accepted by the server. The end card showed "1/64 stitched", score 883, time 1:10 against par 1:02, 0 mistakes, rank #1 of 1, streak 1 and "Not enough solves yet to compare". "Share as comment" returned "Comment posted." The post's comment count became 2 with one reply under the app's stickied comment. "View mosaic" opened the Day 1 mosaic at 1/64 with the heat overlay toggle.
+
+Inputs were scripted pointer events in the real webview. Not yet observed: a second account, the realtime update between two viewers, the daily rollover post, moderator actions and flair.
+
 ## Play a tile
 
 1. Open the day's post and choose **Play**. The numbers beside a row or column
@@ -64,13 +72,9 @@ needs no Reddit login and is not part of the Devvit server bundle.
 
 Patchwork is unpublished. The
 [Devpost entry](https://devpost.com/software/patchwork-daily) is a draft.
-There is no verified listing, judge-accessible Reddit demo post or public
-video for this build. The editor for community art and the Sunday vote are
-planned work.
+The editor for community art and the Sunday vote are planned work.
 
-The owner registers the app with Devvit and signs in from their own terminal.
-Once the app is registered and an authorized test community is ready, run
-these commands from this directory.
+The owner signs in from their own terminal and runs these commands from this directory.
 
 ```sh
 devvit login
