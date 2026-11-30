@@ -12,6 +12,10 @@ The date seeds the artwork. The generator cuts the picture into tiles and checks
 
 ## What we verified
 
-The local tests exercise puzzle generation, solution checking and scoring against simulated Devvit services. The production build checks the size of the inline post and the full game. The native playtest still needs to establish that another Reddit session can see a real stitch. The community art editor and Sunday vote are planned, not built.
+The local tests exercise puzzle generation, solution checking and scoring against simulated Devvit services. The production build checks the size of the inline post and the full game. A second account and the realtime update between two viewers are not yet observed. The community art editor and Sunday vote are planned, not built.
+
+## Submission and judge access
+
+Patchwork Daily was submitted to Reddit's Game of the Day hackathon on Devpost on 2026-11-30: https://devpost.com/software/patchwork-daily . The demo subreddit https://www.reddit.com/r/patchwork_daily_dev is public. The test post given to judges is https://www.reddit.com/r/patchwork_daily_dev/comments/1y8xh5z/day_1_orchard_flying_geese/ . The Devpost entry did not opt into the special prizes. The app is a private upload and is not published for review. There is no demo video.
 
 [Game description and controls](README.md) · [Verification record](docs/verification.md)
