@@ -8,9 +8,9 @@ Use the links from the actual Devvit upload and test post. The event asks for bo
 | Category | Best Daily Game |
 | Reddit username | u/jhahimanshu653 |
 | App listing URL | https://developers.reddit.com/apps/patchwork-daily |
-| Test subreddit URL | https://www.reddit.com/r/patchwork_daily_dev (private) |
-| Running game post URL | https://www.reddit.com/r/patchwork_daily_dev/comments/1y8xh5z/ |
-| Optional native video URL | [OWNER INPUT NEEDED] |
+| Test subreddit URL | https://www.reddit.com/r/patchwork_daily_dev |
+| Running game post URL | https://www.reddit.com/r/patchwork_daily_dev/comments/1y8xh5z/day_1_orchard_flying_geese/ |
+| Optional native video URL | None |
 | Source | https://github.com/himanshu748/patchwork-daily |
 
 - [x] [App-root README](README.md) explains the daily loop, controls, setup and implementation.
@@ -18,10 +18,14 @@ Use the links from the actual Devvit upload and test post. The event asks for bo
 - [x] App publication status is **unpublished**. The event accepts private app uploads.
 - [x] Register the Devvit app and upload a test build. Copy its assigned listing URL.
 - [ ] Install the build in the test subreddit. Open the game from its actual post, finish a tile and verify the stitch appears for a second viewer. The first three parts were observed on 2026-11-30; the second viewer is not yet observed.
-- [ ] Verify judge access to the post. The event recommends a public test community with under 200 members and also describes an admin-access option for private test communities.
-- [ ] Copy the verified URLs into the existing Devpost draft. If including a video, use the [native recording plan](VIDEO_SHOTLIST.md).
-- [ ] Have the entrant review the fields, eligibility statements and links before submitting.
+- [x] Verify judge access to the post. The demo subreddit is public and the test post was given to judges.
+- [x] Copy the verified URLs into the Devpost entry. There is no demo video.
+- [x] Have the entrant review the fields, eligibility statements and links before submitting.
 
+
+## Submission record
+
+Submitted to Reddit's Game of the Day hackathon on Devpost on 2026-11-30: https://devpost.com/software/patchwork-daily . The demo subreddit is public. The test post given to judges is https://www.reddit.com/r/patchwork_daily_dev/comments/1y8xh5z/day_1_orchard_flying_geese/ . The Devpost entry did not opt into the special prizes. The app is a private upload and is not published for review. There is no demo video.
 
 ## Native playtest evidence
 
