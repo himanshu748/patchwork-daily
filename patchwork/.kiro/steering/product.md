@@ -8,7 +8,7 @@ Rules restated from `../.kiro/specs/patchwork-daily-mosaic/requirements.md` (pat
 
 ## What it is
 
-Patchwork is a daily, asynchronous community nonogram game for Reddit, built as a Devvit Web Interactive Post. Each UTC day's post holds one hidden Mosaic. A player who opens the post gets one Tile, solves it from row and column Clues, and "stitches" it into the shared Mosaic, which everyone sees fill in through the day.
+Patchwork is a daily, asynchronous community nonogram game for Reddit, built as a Devvit Web Interactive Post. Its registered Devvit app identity is `patchwork-daily`. Each UTC day's post holds one hidden Mosaic. A player who opens the post gets one Tile, solves it from row and column Clues, and "stitches" it into the shared Mosaic, which everyone sees fill in through the day.
 
 ## Target and deadline
 

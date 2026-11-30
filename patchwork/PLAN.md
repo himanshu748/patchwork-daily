@@ -55,7 +55,7 @@ Git: one repository at the workspace root on `main`, shared with other agents an
 2. The agent moves the generated files into `patchwork/` without overwriting PLAN.md, AGENTS.md or `.kiro/`, and merges useful guidance from the template's own AGENTS.md. No source code is copied from Foldline or `app/` (Req 1.3).
 3. The agent applies the template changes below, then runs `npm test` and `npm run build` on Node 24.18 or later (Req 1.4, Req 1.11).
 
-As built in step 3: on the owner's instruction ("do it yourself") the agent cloned the official template repository `reddit/devvit-template-react` (no sign-in needed) in a scratch directory outside the workspace and merged it into `patchwork/` with the app name `patchwork`. Registering the app still needs the owner's `devvit login` before the first playtest (design.md, Project creation).
+As built in step 3: on the owner's instruction ("do it yourself") the agent cloned the official template repository `reddit/devvit-template-react` (no sign-in needed) in a scratch directory outside the workspace and merged it into `patchwork/` with the app name `patchwork-daily`.
 
 | Template file | Change | Requirement |
 |---|---|---|
