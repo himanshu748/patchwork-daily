@@ -1,5 +1,13 @@
 import { expect, test } from 'vitest';
-import { endCardNeedsAssignment, endCardShare } from './messages';
+import { endCardNeedsAssignment, endCardShare, playInstructions, TEXT } from './messages';
+
+test('the archive notice starts at the UTC cutoff for any tile from the closed day', () => {
+  const midnight = Date.UTC(2026, 11, 2);
+  expect(playInstructions('2026-12-01', midnight - 1)).toEqual([TEXT.firstMove]);
+  expect(playInstructions('2026-12-01', midnight)).toEqual([TEXT.latePlay, TEXT.firstMove]);
+  expect(playInstructions('2026-12-01', midnight + 60_000)).toEqual([TEXT.latePlay, TEXT.firstMove]);
+  expect(playInstructions('2026-12-02', midnight)).toEqual([TEXT.firstMove]);
+});
 
 test('a missing ranked result reassigns only when there is no accepted stitch to display', () => {
   expect(endCardNeedsAssignment('NO_RESULT', true)).toBe(false);
