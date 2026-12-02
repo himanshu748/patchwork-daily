@@ -126,6 +126,7 @@ export type SubmitResponse = SubmitAccepted | { readonly result: 'rejected' };
 export type EndCardResponse = {
   readonly result: ResultWire | null;
   readonly scoreNote: ScoreNote;
+  readonly canShare: boolean;
   readonly rank: { readonly status: 'ok'; readonly position: number; readonly total: number } | { readonly status: 'unavailable' };
   readonly percentile:
     | { readonly status: 'ok'; readonly value: number; readonly bucket: number; readonly counts: readonly number[] }

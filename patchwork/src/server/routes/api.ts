@@ -210,7 +210,7 @@ apiRoutes.get('/endcard', async (c) => {
     d = await resolvePostDay(context.postId);
     if (!d) return fail(c, 'NOT_A_PATCHWORK_POST', 'post has no Day_Key');
     const card = await readEndCard(userId, d, Date.now());
-    if (!card) return fail(c, 'NO_RESULT', 'no stitched scored attempt');
+    if (!card) return fail(c, 'NO_RESULT', 'no recorded stitch');
     return ok<EndCardResponse>(c, card);
   } catch (error) {
     return logged(c, 'endcard', 'UNAVAILABLE', d, error);
