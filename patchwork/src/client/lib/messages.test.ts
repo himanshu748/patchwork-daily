@@ -1,5 +1,10 @@
 import { expect, test } from 'vitest';
-import { endCardNeedsAssignment, endCardShare } from './messages';
+import { endCardNeedsAssignment, endCardShare, playInstructions, TEXT } from './messages';
+
+test('late play explains the archive before the clue instructions', () => {
+  expect(playInstructions(true)).toEqual([TEXT.latePlay, TEXT.firstMove]);
+  expect(playInstructions(false)).toEqual([TEXT.firstMove]);
+});
 
 test('a missing ranked result reassigns only when there is no accepted stitch to display', () => {
   expect(endCardNeedsAssignment('NO_RESULT', true)).toBe(false);

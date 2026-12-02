@@ -18,13 +18,18 @@ export const TEXT = {
   lateShareUnavailable: 'This late stitch has no completed daily attempt to share.',
   scoreUnavailable: 'Score could not be computed for this solve.',
   dayEnded: 'This day ended before your solve, so it was not scored.',
+  latePlay: 'Past mosaic: your stitch helps complete the picture, but it won’t earn a daily score.',
   newPuzzle: 'A new puzzle is ready.',
-  firstMove: 'Fill the squares the row and column numbers describe. Tap a square to fill it, or switch to Mark X to rule one out.',
+  firstMove: 'Each number is a group of filled squares. Leave a gap between groups. Tap to fill; use Mark X to rule out a square.',
   unavailable: 'Unavailable',
   somethingWrong: 'Something went wrong.',
 } as const;
 
 export type SubmitFailureAction = 'retry' | 'new-tile' | 'login';
+
+export function playInstructions(isLate: boolean): readonly string[] {
+  return isLate ? [TEXT.latePlay, TEXT.firstMove] : [TEXT.firstMove];
+}
 
 export function endCardNeedsAssignment(code: ClientErrorCode, hasAcceptedStitch: boolean): boolean {
   return code === 'NO_RESULT' && !hasAcceptedStitch;

@@ -13,7 +13,7 @@ import { useNow, useReducedMotion, useViewportWidth } from '../app/hooks';
 import { apiPost } from '../lib/api';
 import { formatDuration, playLayout } from '../lib/format';
 import type { SubmitFailureAction } from '../lib/messages';
-import { TEXT, submitFailure } from '../lib/messages';
+import { TEXT, playInstructions, submitFailure } from '../lib/messages';
 import { GhostHand } from './GhostHand';
 import { useCellInput } from './useCellInput';
 
@@ -160,6 +160,7 @@ export function PlayScreen(props: {
 
   return (
     <main className="play" aria-busy={submitting}>
+      {playInstructions(session.kind === 'late').map(text => <p key={text} className="play-first-move t-s">{text}</p>)}
       <div className="play-bar">
         <span className="t-m t-mono" aria-label="Solve time">
           {formatDuration(elapsed)}
@@ -249,8 +250,6 @@ export function PlayScreen(props: {
           {ghost && <GhostHand plan={ghost} cell={layout.cell} reducedMotion={reducedMotion} onDone={stopGhost} />}
         </div>
       </div>
-
-      {!cells.includes(1) && <p className="play-first-move t-s">{TEXT.firstMove}</p>}
 
       <div className="play-notice" role="status" aria-live="polite">
         {notice && (
