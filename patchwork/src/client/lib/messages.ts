@@ -25,6 +25,10 @@ export const TEXT = {
 
 export type SubmitFailureAction = 'retry' | 'new-tile' | 'login';
 
+export function endCardNeedsAssignment(code: ClientErrorCode, hasAcceptedStitch: boolean): boolean {
+  return code === 'NO_RESULT' && !hasAcceptedStitch;
+}
+
 /** What the Play_Screen shows for a failed `/api/submit`, by error code. */
 export function submitFailure(code: ClientErrorCode): { readonly text: string; readonly action: SubmitFailureAction } {
   switch (code) {

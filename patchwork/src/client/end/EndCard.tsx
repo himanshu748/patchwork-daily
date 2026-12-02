@@ -6,7 +6,7 @@ import type { MosaicSnapshot } from '../../shared/wire';
 import { useColourMode, useNow, useReducedMotion } from '../app/hooks';
 import { apiGet, apiPost } from '../lib/api';
 import { formatCountdown, formatDuration } from '../lib/format';
-import { TEXT } from '../lib/messages';
+import { endCardNeedsAssignment, TEXT } from '../lib/messages';
 import type { MosaicState } from '../lib/mosaic-data';
 import { fromSnapshot, withTile } from '../lib/mosaic-data';
 import { drawMosaic, drawTileImage, tileRectInPage } from '../lib/mosaic-canvas';
@@ -88,7 +88,7 @@ export function EndCard(props: {
     let live = true;
     void apiGet<EndCardResponse>('/api/endcard', ENDCARD_TIMEOUT_MS).then((res) => {
       if (!live) return;
-      if (!res.ok && res.code === 'NO_RESULT') {
+      if (!res.ok && endCardNeedsAssignment(res.code, entry.accepted !== null)) {
         onReassign();
         return;
       }
