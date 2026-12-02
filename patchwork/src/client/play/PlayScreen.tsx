@@ -153,14 +153,15 @@ export function PlayScreen(props: {
   };
 
   const now = useNow(1000);
-  const elapsed = now + session.offsetMs - session.assignedAtMs;
+  const serverNow = now + session.offsetMs;
+  const elapsed = serverNow - session.assignedAtMs;
   const viewport = useViewportWidth();
   const layout = playLayout(size, viewport);
   const cells = state.cells;
 
   return (
     <main className="play" aria-busy={submitting}>
-      {playInstructions(session.kind === 'late').map(text => <p key={text} className="play-first-move t-s">{text}</p>)}
+      {playInstructions(session.dayKey, serverNow).map(text => <p key={text} className="play-first-move t-s">{text}</p>)}
       <div className="play-bar">
         <span className="t-m t-mono" aria-label="Solve time">
           {formatDuration(elapsed)}

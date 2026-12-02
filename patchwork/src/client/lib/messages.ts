@@ -1,4 +1,5 @@
 import type { ClientErrorCode, EndCardResponse, SubmitAccepted } from '../../shared/api';
+import { isPastMosaic } from './format';
 
 /** Player-facing texts; every string matches design.md "Screens" and "Server error codes". */
 export const TEXT = {
@@ -27,8 +28,8 @@ export const TEXT = {
 
 export type SubmitFailureAction = 'retry' | 'new-tile' | 'login';
 
-export function playInstructions(isLate: boolean): readonly string[] {
-  return isLate ? [TEXT.latePlay, TEXT.firstMove] : [TEXT.firstMove];
+export function playInstructions(dayKey: string, serverNowMs: number): readonly string[] {
+  return isPastMosaic(dayKey, serverNowMs) ? [TEXT.latePlay, TEXT.firstMove] : [TEXT.firstMove];
 }
 
 export function endCardNeedsAssignment(code: ClientErrorCode, hasAcceptedStitch: boolean): boolean {
