@@ -15,3 +15,10 @@ test('an unscored late stitch explains why sharing is unavailable before and aft
   expect(endCardShare({ canShare: true, scoreNote: 'ok' }, late)).toBe('show');
   expect(endCardShare(null, null)).toBe('hidden');
 });
+
+test('a daily attempt finished after midnight can still be shared', () => {
+  const afterMidnight = { kind: 'scored', score: null, scoreNote: 'day-ended' } as const;
+  expect(endCardShare(null, afterMidnight)).toBe('show');
+  expect(endCardShare({ canShare: true, scoreNote: 'day-ended' }, afterMidnight)).toBe('show');
+  expect(endCardShare({ canShare: true, scoreNote: 'day-ended' }, null)).toBe('show');
+});

@@ -55,7 +55,7 @@ export async function readEndCard(userId: string, d: DayKey, nowMs: number): Pro
   return {
     result,
     scoreNote,
-    canShare: scoredDone !== null && scoreNote !== 'day-ended',
+    canShare: ud[F.scoredDone] !== undefined,
     rank: rank ? { status: 'ok', position: rank.position, total: rank.total } : { status: 'unavailable' },
     percentile:
       percentile === null || !result

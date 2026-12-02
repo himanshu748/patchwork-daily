@@ -382,6 +382,11 @@ test('L6: an assignment at 23:59 submitted at 00:01 is not scored', async () => 
   expect(ud[F.result]).toBeUndefined();
   expect((await totals(d)).solves[t]).toBe(1);
   expect(await redis.zCard(K.lb(d))).toBe(0);
+  expect(await readEndCard('t2_cutoff', d, dayEndMs(d) + 60_000)).toMatchObject({
+    result: null,
+    scoreNote: 'day-ended',
+    canShare: true,
+  });
 });
 
 test('score unavailable when the stored Tile has no Par (Req 13.8)', async () => {
