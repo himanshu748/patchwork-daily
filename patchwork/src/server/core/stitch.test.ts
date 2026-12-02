@@ -9,6 +9,7 @@ import { computeScore, solveMsFrom } from '../../shared/score';
 import { PBT_RUNS } from '../../shared/pbt';
 import { instrumentRedis, scheduled, seedDay, solutionGrid, storedTile, users } from '../test/harness';
 import { runTick } from './daily';
+import { readEndCard } from './endcard';
 import { switchGeneration } from './generation';
 import { F, K, M } from './keys';
 import { freshSnapshot } from './preview';
@@ -342,6 +343,7 @@ test('Property 35: late assignment and late Stitch record no score', async () =>
   const udLate = await redis.hGetAll(K.userDay(d, 't2_late'));
   expect(udLate[F.scored(0)]).toBeUndefined();
   expect(udLate[F.extra(0)]).toBeDefined();
+  expect(await readEndCard('t2_late', d, end)).toBeNull();
   // The late Stitch counts but is never scored.
   const r = await submit('t2_late', d, late.tile.index, end + 1_000);
   if (r.s?.status !== 'recorded') throw new Error(`expected recorded, got ${r.s?.status}`);
@@ -351,6 +353,18 @@ test('Property 35: late assignment and late Stitch record no score', async () =>
   expect((await totals(d)).timedist).toBe(0);
   expect(await redis.zCard(K.userDays('t2_late'))).toBe(0);
   expect((await redis.hGetAll(K.userDay(d, 't2_late')))[F.result]).toBeUndefined();
+  const prior = dayKeyFromOrdinal(dayOrdinal(d) - 1);
+  await redis.zAdd(K.userDays('t2_late'), { member: prior, score: dayOrdinal(prior) });
+  expect(await readEndCard('t2_late', d, end + 1_000)).toMatchObject({
+    result: null,
+    scoreNote: 'day-ended',
+    canShare: false,
+    rank: { status: 'unavailable' },
+    percentile: { status: 'unavailable' },
+    helpCount: 1,
+    streak: { current: 1, best: 1 },
+    myTiles: [late.tile.index],
+  });
 });
 
 test('L6: an assignment at 23:59 submitted at 00:01 is not scored', async () => {
@@ -368,6 +382,11 @@ test('L6: an assignment at 23:59 submitted at 00:01 is not scored', async () => 
   expect(ud[F.result]).toBeUndefined();
   expect((await totals(d)).solves[t]).toBe(1);
   expect(await redis.zCard(K.lb(d))).toBe(0);
+  expect(await readEndCard('t2_cutoff', d, dayEndMs(d) + 60_000)).toMatchObject({
+    result: null,
+    scoreNote: 'day-ended',
+    canShare: true,
+  });
 });
 
 test('score unavailable when the stored Tile has no Par (Req 13.8)', async () => {

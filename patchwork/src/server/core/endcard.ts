@@ -30,9 +30,11 @@ function noteFrom(json: string | undefined): ScoreNote {
  */
 export async function readEndCard(userId: string, d: DayKey, nowMs: number): Promise<EndCardResponse | null> {
   const ud = await rx.hGetAll(K.userDay(d, userId));
-  if (!parseScoredDone(ud[F.scoredDone])) return null;
-  const result = parseResult(ud[F.result]);
-  const scoreNote: ScoreNote = result ? 'ok' : noteFrom(ud[F.scoredDone]);
+  const scoredDone = parseScoredDone(ud[F.scoredDone]);
+  const helpCount = ud[F.help] === undefined ? null : intOr(ud[F.help], 0);
+  if (!scoredDone && !(helpCount && helpCount > 0)) return null;
+  const result = scoredDone ? parseResult(ud[F.result]) : null;
+  const scoreNote: ScoreNote = result ? 'ok' : scoredDone ? noteFrom(ud[F.scoredDone]) : 'day-ended';
 
   const rankRead = result
     ? withTimeout(sharedRank(d, userId), RANKING_BUDGET_MS).catch(() => null)
@@ -53,6 +55,7 @@ export async function readEndCard(userId: string, d: DayKey, nowMs: number): Pro
   return {
     result,
     scoreNote,
+    canShare: ud[F.scoredDone] !== undefined,
     rank: rank ? { status: 'ok', position: rank.position, total: rank.total } : { status: 'unavailable' },
     percentile:
       percentile === null || !result
@@ -60,7 +63,7 @@ export async function readEndCard(userId: string, d: DayKey, nowMs: number): Pro
         : percentile.status === 'ok'
           ? { status: 'ok', value: percentile.value, bucket: result.bucket, counts: percentile.counts }
           : { status: 'too-few' },
-    helpCount: ud[F.help] === undefined ? null : intOr(ud[F.help], 0),
+    helpCount,
     streak: streak ? { current: streak.current, best: streak.best } : null,
     myTiles: meta ? [...stitchedBy(ud, meta.activeGen)].sort((a, b) => a - b) : [],
     serverNowMs: nowMs,

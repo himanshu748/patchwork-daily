@@ -1,4 +1,4 @@
-import type { ClientErrorCode } from '../../shared/api';
+import type { ClientErrorCode, EndCardResponse, SubmitAccepted } from '../../shared/api';
 
 /** Player-facing texts; every string matches design.md "Screens" and "Server error codes". */
 export const TEXT = {
@@ -15,6 +15,7 @@ export const TEXT = {
   extraFailed: 'No extra tile could be assigned. Try again.',
   commentPosted: 'Comment posted.',
   commentFailed: 'Comment not posted. Try again.',
+  lateShareUnavailable: 'This late stitch has no completed daily attempt to share.',
   scoreUnavailable: 'Score could not be computed for this solve.',
   dayEnded: 'This day ended before your solve, so it was not scored.',
   newPuzzle: 'A new puzzle is ready.',
@@ -24,6 +25,19 @@ export const TEXT = {
 } as const;
 
 export type SubmitFailureAction = 'retry' | 'new-tile' | 'login';
+
+export function endCardNeedsAssignment(code: ClientErrorCode, hasAcceptedStitch: boolean): boolean {
+  return code === 'NO_RESULT' && !hasAcceptedStitch;
+}
+
+export function endCardShare(
+  card: Pick<EndCardResponse, 'canShare' | 'scoreNote'> | null,
+  accepted: Pick<SubmitAccepted, 'kind' | 'score' | 'scoreNote'> | null,
+): 'show' | 'late' | 'hidden' {
+  if (card?.canShare ?? (accepted?.kind === 'scored' || Boolean(accepted?.score))) return 'show';
+  if (card?.scoreNote === 'day-ended' || accepted?.scoreNote === 'day-ended' || accepted?.kind === 'late') return 'late';
+  return 'hidden';
+}
 
 /** What the Play_Screen shows for a failed `/api/submit`, by error code. */
 export function submitFailure(code: ClientErrorCode): { readonly text: string; readonly action: SubmitFailureAction } {

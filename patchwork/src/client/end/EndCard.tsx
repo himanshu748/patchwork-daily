@@ -6,7 +6,7 @@ import type { MosaicSnapshot } from '../../shared/wire';
 import { useColourMode, useNow, useReducedMotion } from '../app/hooks';
 import { apiGet, apiPost } from '../lib/api';
 import { formatCountdown, formatDuration } from '../lib/format';
-import { TEXT } from '../lib/messages';
+import { endCardNeedsAssignment, endCardShare, TEXT } from '../lib/messages';
 import type { MosaicState } from '../lib/mosaic-data';
 import { fromSnapshot, withTile } from '../lib/mosaic-data';
 import { drawMosaic, drawTileImage, tileRectInPage } from '../lib/mosaic-canvas';
@@ -88,7 +88,7 @@ export function EndCard(props: {
     let live = true;
     void apiGet<EndCardResponse>('/api/endcard', ENDCARD_TIMEOUT_MS).then((res) => {
       if (!live) return;
-      if (!res.ok && res.code === 'NO_RESULT') {
+      if (!res.ok && endCardNeedsAssignment(res.code, entry.accepted !== null)) {
         onReassign();
         return;
       }
@@ -181,7 +181,8 @@ export function EndCard(props: {
 
   const data = card?.ok ? card : null;
   const result = data ? data.result : (entry.accepted?.score ?? null);
-  const scoreNote = data ? data.scoreNote : (entry.accepted?.scoreNote ?? 'unavailable');
+  const scoreNote = data ? data.scoreNote : entry.accepted?.kind === 'late' ? 'day-ended' : (entry.accepted?.scoreNote ?? 'unavailable');
+  const shareAction = endCardShare(data, entry.accepted);
 
   let remaining: number | null = null;
   if (data) remaining = data.nextDayAtMs - (now + (data.serverNowMs - cardAt));
@@ -269,9 +270,12 @@ export function EndCard(props: {
                 {TEXT.extraFailed}
               </p>
             )}
-            <button type="button" className="button" disabled={sharePending} onClick={() => void share()}>
-              Share as comment
-            </button>
+            {shareAction === 'show' && (
+              <button type="button" className="button" disabled={sharePending} onClick={() => void share()}>
+                Share as comment
+              </button>
+            )}
+            {shareAction === 'late' && <p className="t-s">{TEXT.lateShareUnavailable}</p>}
             {shareNote && (
               <p className="t-s" role="status">
                 {shareNote}
