@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { deriveClues } from '../../shared/clues';
 import type { TileSize } from '../../shared/daykey';
-import { CELL_MIN_PX, formatCountdown, formatDuration, launchStatus, maxRowClueWidth, playLayout } from './format';
+import { CELL_MIN_PX, formatCountdown, formatDuration, isPastMosaic, launchStatus, maxRowClueWidth, playLayout } from './format';
 
 const SIZES: readonly TileSize[] = [5, 6, 7];
 
@@ -24,6 +24,13 @@ describe('format', () => {
       expect(layout.width).toBeLessThanOrEqual(360);
     }
     expect(playLayout(7, 360).cell).toBe(44);
+  });
+
+  it('distinguishes a past mosaic from the current puzzle at UTC rollover', () => {
+    const midnight = Date.parse('2026-12-02T00:00:00Z');
+    expect(isPastMosaic('2026-12-01', midnight - 1)).toBe(false);
+    expect(isPastMosaic('2026-12-01', midnight)).toBe(true);
+    expect(isPastMosaic('2026-12-02', midnight)).toBe(false);
   });
 
   it('reserves room for the longest possible row Clue', () => {
