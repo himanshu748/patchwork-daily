@@ -19,7 +19,9 @@ Patchwork Daily was submitted to Reddit's Game of the Day hackathon on Devpost o
 
 ## Play a tile
 
-1. Open the day's post and choose **Play**. The numbers beside a row or column
+1. Open [today's puzzle in the public subreddit](https://www.reddit.com/r/patchwork_daily_dev/new/)
+   or [the submitted Day 1 post](https://www.reddit.com/r/patchwork_daily_dev/comments/1y8xh5z/day_1_orchard_flying_geese/)
+   and choose **Play**. The numbers beside a row or column
    give the lengths of its filled runs in order. For example, `2 1` means a run
    of two filled cells, at least one gap, then a single filled cell.
 2. Tap or drag to fill cells. Use the X toggle or a long press to mark cells you

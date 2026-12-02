@@ -1,4 +1,4 @@
-import type { TileSize } from '../../shared/daykey';
+import { dayKeyFromMs, type TileSize } from '../../shared/daykey';
 
 /** m:ss, or h:mm:ss from one hour; negative values count as 0. */
 export function formatDuration(ms: number): string {
@@ -19,6 +19,10 @@ export function formatCountdown(remainingMs: number): string {
 
 export function launchStatus(dayNumber: number, stitched: number): string {
   return `Day ${dayNumber} · ${stitched}/64 stitched`;
+}
+
+export function isPastMosaic(dayKey: string, now: number): boolean {
+  return dayKey < dayKeyFromMs(now);
 }
 
 export const CELL_MIN_PX = 44;

@@ -3,6 +3,8 @@ import type { MosaicSnapshot } from '../../shared/wire';
 import { HEAT_BANDS } from '../../shared/heat';
 import { useColourMode } from '../app/hooks';
 import { drawMosaic } from '../lib/mosaic-canvas';
+import { isPastMosaic } from '../lib/format';
+import { TEXT } from '../lib/messages';
 import type { MosaicState } from '../lib/mosaic-data';
 import { fromSnapshot } from '../lib/mosaic-data';
 import { watchMosaic } from '../lib/live';
@@ -15,6 +17,7 @@ export function MosaicView(props: {
   const mode = useColourMode();
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const [mosaic, setMosaic] = useState<MosaicState | null>(props.initial);
+  const [openedAt] = useState(() => Date.now());
   const [heat, setHeat] = useState(false);
   const [stale, setStale] = useState(false);
 
@@ -51,7 +54,9 @@ export function MosaicView(props: {
       </header>
       <canvas ref={canvas} className="mosaic-canvas" role="img" aria-label={mosaic ? `Mosaic, ${mosaic.stitched} of 64 tiles stitched` : 'Mosaic'} />
       {mosaic ? <p className="t-m t-mono">{mosaic.stitched}/64</p> : <p className="t-m">Mosaic not available yet.</p>}
-      {mosaic?.stitched === 0 && <p className="t-s">Be the first stitch today</p>}
+      {mosaic?.stitched === 0 && (
+        <p className="t-s">{isPastMosaic(mosaic.dayKey, openedAt) ? 'Be the first to stitch this mosaic' : TEXT.firstStitch}</p>
+      )}
       {stale && (
         <p className="t-s" role="status">
           Mosaic may be out of date

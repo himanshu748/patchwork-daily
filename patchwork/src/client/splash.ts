@@ -5,7 +5,7 @@ import { context, requestExpandedMode } from '@devvit/web/client';
 import type { MosaicSnapshot } from '../shared/wire';
 import { decodePostWire } from '../shared/wire';
 import { apiGet } from './lib/api';
-import { launchStatus } from './lib/format';
+import { isPastMosaic, launchStatus } from './lib/format';
 import { TEXT } from './lib/messages';
 import type { MosaicState } from './lib/mosaic-data';
 import { fromPostWire, fromSnapshot } from './lib/mosaic-data';
@@ -38,8 +38,9 @@ export function bootLaunch(): void {
       drawMosaic(canvas, { tileSize: shown.tileSize, tiles: shown.tiles, solveCounts: null, heat: false, highlight: [], mode });
       status.textContent = launchStatus(shown.dayNumber, shown.stitched);
       motif.textContent = shown.motifName;
-      invite.textContent = TEXT.firstStitch;
-      invite.hidden = shown.stitched !== 0;
+      const past = isPastMosaic(shown.dayKey, Date.now());
+      invite.textContent = past ? 'Past mosaic · stitches help complete it without a daily score' : TEXT.firstStitch;
+      invite.hidden = !past && shown.stitched !== 0;
     } else {
       // No snapshot: an all-blank grid and "Day N" when postData gave N (L4).
       drawMosaic(canvas, { tileSize: wire?.z ?? 5, tiles: [], solveCounts: null, heat: false, highlight: [], mode });
