@@ -3,6 +3,10 @@
 Measured values from test runs and manual checks, newest first. Every entry names the
 method and the date. The step report copies its numbers from here.
 
+## Native Day 5 stitch capture (2026-12-04)
+
+On 2026-12-04 UTC, `u/Sad-Magazine9819` solved the assigned 6×6 tile in the live [Day 5 · Linen Basketweave](https://www.reddit.com/r/patchwork_daily_dev/comments/1yc9gkx/day_5_linen_basketweave/) post. The server-confirmed end card showed 1/64 stitched, score 238, time 7:36 against par 1:49, 0 mistakes, rank #1 of 1 and streak 2. The mosaic view showed the stitched tile at 1/64. The [edited 53-second native capture](patchwork-day5-native-demo.mp4) was cut from one continuous cloud-browser recording; pauses were removed and one input sequence was slowed for legibility. Inputs were scripted pointer events, so the time and score are server evidence but not human performance evidence. A later signed-out incognito second-viewer check reached Reddit's anti-bot challenge, so independent second-viewer propagation is not verified here.
+
 ## Public rollover check (2026-12-04)
 
 On 2026-12-04 UTC, a signed-out cloud browser read the public subreddit feed. It showed [Day 3 · Hollow Star Glyph](https://www.reddit.com/r/patchwork_daily_dev/comments/1yajcht/day_3_hollow_star_glyph/) created at 00:00:01 UTC on December 2, [Day 4 · Bright Flying Geese](https://www.reddit.com/r/patchwork_daily_dev/comments/1ybexr6/day_4_bright_flying_geese/) created at 00:00:02 UTC on December 3, and [Day 5 · Linen Basketweave](https://www.reddit.com/r/patchwork_daily_dev/comments/1yc9gkx/day_5_linen_basketweave/) created at 00:00:00 UTC on December 4. This verifies scheduled daily rollover posts through Day 5. It does not verify realtime propagation between simultaneous viewers, moderator actions or flair.
@@ -33,7 +37,7 @@ Linux, Node v24.22.3, with both commands run from `patchwork/`.
 The browser loaded the built game from a local test server with a fixed
 assignment response. This checks the built client, layout and guest
 interaction. An owner-authorized native Reddit playtest, judge-accessible
-post and video are still pending.
+post is still pending.
 
 ## Step 5: Mosaic_View, Credits_View and completed state (2026-11-26, date of the runs)
 
