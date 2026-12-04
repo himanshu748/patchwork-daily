@@ -12,7 +12,7 @@ The date seeds the artwork. The generator cuts the picture into tiles and checks
 
 ## What we verified
 
-The local tests exercise puzzle generation, solution checking and scoring against simulated Devvit services. The production build checks the size of the inline post and the full game. A second account and the realtime update between two viewers are not yet observed. The community art editor and Sunday vote are planned, not built.
+The local tests exercise puzzle generation, solution checking and scoring against simulated Devvit services. The production build checks the size of the inline post and the full game. On Reddit, two owner test accounts completed Day 3 tiles and the second result showed 2/64 stitched; the signed-out public feed later showed Day 3, Day 4 and Day 5 created at their respective UTC midnights. Simultaneous realtime propagation between two viewers is not yet observed. The community art editor and Sunday vote are planned, not built.
 
 ## Submission and judge access
 

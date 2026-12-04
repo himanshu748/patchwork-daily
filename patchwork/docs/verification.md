@@ -3,6 +3,10 @@
 Measured values from test runs and manual checks, newest first. Every entry names the
 method and the date. The step report copies its numbers from here.
 
+## Public rollover check (2026-12-04)
+
+On 2026-12-04 UTC, a signed-out cloud browser read the public subreddit feed. It showed [Day 3 · Hollow Star Glyph](https://www.reddit.com/r/patchwork_daily_dev/comments/1yajcht/day_3_hollow_star_glyph/) created at 00:00:01 UTC on December 2, [Day 4 · Bright Flying Geese](https://www.reddit.com/r/patchwork_daily_dev/comments/1ybexr6/day_4_bright_flying_geese/) created at 00:00:02 UTC on December 3, and [Day 5 · Linen Basketweave](https://www.reddit.com/r/patchwork_daily_dev/comments/1yc9gkx/day_5_linen_basketweave/) created at 00:00:00 UTC on December 4. This verifies scheduled daily rollover posts through Day 5. It does not verify realtime propagation between simultaneous viewers, moderator actions or flair.
+
 ## Native Reddit playtest (2026-11-30)
 
 On 2026-11-30 the app was registered as `patchwork-daily` and privately uploaded as v0.0.1. App page: https://developers.reddit.com/apps/patchwork-daily . Private playtest subreddit: https://www.reddit.com/r/patchwork_daily_dev .
