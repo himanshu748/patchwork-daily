@@ -15,7 +15,7 @@ The install trigger created the post "Day 1 · Orchard Flying Geese" at 03:18 UT
 
 In the real webview the owner account was assigned a 5 by 5 tile with row clues 0 0 1 1 3 and column clues 0 0 1 1 3, and the first-move instruction was visible. Filling the five correct squares was accepted by the server. The end card showed "1/64 stitched", score 883, time 1:10 against par 1:02, 0 mistakes, rank #1 of 1, streak 1 and "Not enough solves yet to compare". "Share as comment" returned "Comment posted." The post's comment count became 2 with one reply under the app's stickied comment. "View mosaic" opened the Day 1 mosaic at 1/64 with the heat overlay toggle.
 
-Inputs were scripted pointer events in the real webview. Not yet observed: a second account, the realtime update between two viewers, the daily rollover post, moderator actions and flair.
+Inputs were scripted pointer events in the real webview. As of this check, not yet observed: a second account, the realtime update between two viewers, the daily rollover post, moderator actions and flair. A second owner account and public rollover posts were verified in later entries above.
 
 ## Repository audit (2026-11-28)
 
