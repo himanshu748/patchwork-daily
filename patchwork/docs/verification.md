@@ -3,6 +3,10 @@
 Measured values from test runs and manual checks, newest first. Every entry names the
 method and the date. The step report copies its numbers from here.
 
+## Day 6 scored and extra stitches (2026-12-05)
+
+On 2026-12-05 UTC, `u/Sad-Magazine9819` solved assigned 7×7 Tile 0 in the live [Day 6 · Frosty Star Glyph](https://www.reddit.com/r/patchwork_daily_dev/comments/1yd3br1/day_6_frosty_star_glyph/) post. The real Devvit server accepted it as a scored stitch with Solve_Count 1, score 4585, solve time 26.605 seconds against par 122 seconds and 0 mistakes. The same session then solved extra Tile 1; the server accepted it with `kind: "extra"` and Solve_Count 1. Inputs were valid grids submitted through the real webview API, so this is live server evidence rather than human performance evidence. Independent multi-player propagation, moderator actions and flair remain unverified.
+
 ## Native Day 5 stitch capture (2026-12-04)
 
 On 2026-12-04 UTC, `u/Sad-Magazine9819` solved the assigned 6×6 tile in the live [Day 5 · Linen Basketweave](https://www.reddit.com/r/patchwork_daily_dev/comments/1yc9gkx/day_5_linen_basketweave/) post. The server-confirmed end card showed 1/64 stitched, score 238, time 7:36 against par 1:49, 0 mistakes, rank #1 of 1 and streak 2. The mosaic view showed the stitched tile at 1/64. The [edited 53-second native capture](patchwork-day5-native-demo.mp4) was cut from one continuous cloud-browser recording; pauses were removed and one input sequence was slowed for legibility. Inputs were scripted pointer events, so the time and score are server evidence but not human performance evidence. A later signed-out incognito second-viewer check reached Reddit's anti-bot challenge, so independent second-viewer propagation is not verified here.
