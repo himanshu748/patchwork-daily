@@ -3,6 +3,18 @@
 Measured values from test runs and manual checks, newest first. Every entry names the
 method and the date. The step report copies its numbers from here.
 
+## Day 6 scored and extra stitches (2026-12-05)
+
+On 2026-12-05 UTC, `u/Sad-Magazine9819` solved assigned 7×7 Tile 0 in the live [Day 6 · Frosty Star Glyph](https://www.reddit.com/r/patchwork_daily_dev/comments/1yd3br1/day_6_frosty_star_glyph/) post. The real Devvit server accepted it as a scored stitch with Solve_Count 1, score 4585, solve time 26.605 seconds against par 122 seconds and 0 mistakes. The same session then solved extra Tile 1; the server accepted it with `kind: "extra"` and Solve_Count 1. Inputs were valid grids submitted through the real webview API, so this is live server evidence rather than human performance evidence. Independent multi-player propagation, moderator actions and flair remain unverified.
+
+## Native Day 5 stitch capture (2026-12-04)
+
+On 2026-12-04 UTC, `u/Sad-Magazine9819` solved the assigned 6×6 tile in the live [Day 5 · Linen Basketweave](https://www.reddit.com/r/patchwork_daily_dev/comments/1yc9gkx/day_5_linen_basketweave/) post. The server-confirmed end card showed 1/64 stitched, score 238, time 7:36 against par 1:49, 0 mistakes, rank #1 of 1 and streak 2. The mosaic view showed the stitched tile at 1/64. The [edited 53-second native capture](patchwork-day5-native-demo.mp4) was cut from one continuous cloud-browser recording; pauses were removed and one input sequence was slowed for legibility. Inputs were scripted pointer events, so the time and score are server evidence but not human performance evidence. A later signed-out incognito second-viewer check reached Reddit's anti-bot challenge, so independent second-viewer propagation is not verified here.
+
+## Public rollover check (2026-12-04)
+
+On 2026-12-04 UTC, a signed-out cloud browser read the public subreddit feed. It showed [Day 3 · Hollow Star Glyph](https://www.reddit.com/r/patchwork_daily_dev/comments/1yajcht/day_3_hollow_star_glyph/) created at 00:00:01 UTC on December 2, [Day 4 · Bright Flying Geese](https://www.reddit.com/r/patchwork_daily_dev/comments/1ybexr6/day_4_bright_flying_geese/) created at 00:00:02 UTC on December 3, and [Day 5 · Linen Basketweave](https://www.reddit.com/r/patchwork_daily_dev/comments/1yc9gkx/day_5_linen_basketweave/) created at 00:00:00 UTC on December 4. This verifies scheduled daily rollover posts through Day 5. It does not verify realtime propagation between simultaneous viewers, moderator actions or flair.
+
 ## Native Reddit playtest (2026-11-30)
 
 On 2026-11-30 the app was registered as `patchwork-daily` and privately uploaded as v0.0.1. App page: https://developers.reddit.com/apps/patchwork-daily . Private playtest subreddit: https://www.reddit.com/r/patchwork_daily_dev .
@@ -11,7 +23,7 @@ The install trigger created the post "Day 1 · Orchard Flying Geese" at 03:18 UT
 
 In the real webview the owner account was assigned a 5 by 5 tile with row clues 0 0 1 1 3 and column clues 0 0 1 1 3, and the first-move instruction was visible. Filling the five correct squares was accepted by the server. The end card showed "1/64 stitched", score 883, time 1:10 against par 1:02, 0 mistakes, rank #1 of 1, streak 1 and "Not enough solves yet to compare". "Share as comment" returned "Comment posted." The post's comment count became 2 with one reply under the app's stickied comment. "View mosaic" opened the Day 1 mosaic at 1/64 with the heat overlay toggle.
 
-Inputs were scripted pointer events in the real webview. Not yet observed: a second account, the realtime update between two viewers, the daily rollover post, moderator actions and flair.
+Inputs were scripted pointer events in the real webview. As of this check, not yet observed: a second account, the realtime update between two viewers, the daily rollover post, moderator actions and flair. A second owner account and public rollover posts were verified in later entries above.
 
 ## Repository audit (2026-11-28)
 
@@ -29,7 +41,7 @@ Linux, Node v24.22.3, with both commands run from `patchwork/`.
 The browser loaded the built game from a local test server with a fixed
 assignment response. This checks the built client, layout and guest
 interaction. An owner-authorized native Reddit playtest, judge-accessible
-post and video are still pending.
+post is still pending.
 
 ## Step 5: Mosaic_View, Credits_View and completed state (2026-11-26, date of the runs)
 
