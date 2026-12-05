@@ -3,6 +3,10 @@
 Measured values from test runs and manual checks, newest first. Every entry names the
 method and the date. The step report copies its numbers from here.
 
+## Completed Day 6 mosaic (2026-12-05)
+
+On 2026-12-05 UTC, valid scripted owner-test submissions through the real webview API took the live Day 6 mosaic from 20/64 to 64/64. Starting from 20/64, 44 additional unique tiles were accepted; three further valid submissions reinforced Tiles 0–2, which were already stitched by the other owner test account. At 13:08:46 UTC `/api/mosaic` reported `stitchedTotal: 64`, `complete: true`, `completeAtMs: 1796476126643` and version 67. Evidence files: [raw mosaic response](../../docs/evidence/live-day-6-complete-mosaic.json), [completed public post capture](../../docs/evidence/live-day-6-complete-64.png), [end card response](../../docs/evidence/live-day-6-endcard.json) and [credits response](../../docs/evidence/live-day-6-credits.json). The end card reported `complete: true`, help count 64 and all 64 tile indexes for the owner account. These are scripted valid inputs by owner test accounts: they verify server acceptance, completion state, mosaic accumulation and credits, not human performance or independent players.
+
 ## Realtime channel fix and Day 6 depth check (2026-12-05)
 
 Machine: Linux, Node v24.22.3, run from `patchwork/` on the realtime-channel branch.
