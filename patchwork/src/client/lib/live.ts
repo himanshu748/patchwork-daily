@@ -1,6 +1,7 @@
 import { connectRealtime } from '@devvit/web/client';
 import type { Connection } from '@devvit/web/client';
 import type { JsonValue } from '@devvit/shared';
+import { realtimeChannelFor } from '../../shared/realtime';
 import type { MosaicSnapshot } from '../../shared/wire';
 import { isNewerSnapshot } from '../../shared/wire';
 import { apiGet } from './api';
@@ -67,7 +68,7 @@ export function watchMosaic(dayKey: string, onSnapshot: (s: MosaicSnapshot) => v
     if (stopped || connection || !visible()) return;
     try {
       connection = connectRealtime<RealtimeMosaic>({
-        channel: `pw-${dayKey}`,
+        channel: realtimeChannelFor(dayKey),
         onMessage: (msg) => {
           lastMessageAt = Date.now();
           const next = mergeMessage(held, msg);
