@@ -1,6 +1,7 @@
 import { cache, realtime, reddit } from '@devvit/web/server';
 import type { JsonValue } from '@devvit/web/shared';
 import type { DayKey } from '../../shared/daykey';
+import { realtimeChannelFor } from '../../shared/realtime';
 import type { MosaicSnapshot } from '../../shared/wire';
 import { encodePostWire, packStitchedPixels, unpackTilePixels } from '../../shared/wire';
 import type { DayMeta } from './day';
@@ -90,7 +91,7 @@ export async function refreshPreview(d: DayKey): Promise<'updated' | 'unchanged'
 }
 
 export function channelFor(d: DayKey): string {
-  return `pw-${d}`;
+  return realtimeChannelFor(d);
 }
 
 export function realtimeMessage(snap: MosaicSnapshot): Record<string, string | number | boolean | number[]> {

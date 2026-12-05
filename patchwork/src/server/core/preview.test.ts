@@ -63,7 +63,7 @@ test('at most one realtime message per Day_Key per 500 ms window (B10)', async (
   await seedDay(D);
   await stitch(1);
   for (let i = 0; i < 10; i++) await broadcastAfterStitch(D, NOW + i * 10);
-  const channel = `pw-${D}`;
+  const channel = 'pw_2036_05_05';
   const first = mocks.realtime.getSentMessagesForChannel(channel);
   expect(first).toHaveLength(1);
   const msg = first[0]?.data?.msg as Record<string, unknown>;

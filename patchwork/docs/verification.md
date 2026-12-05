@@ -3,6 +3,19 @@
 Measured values from test runs and manual checks, newest first. Every entry names the
 method and the date. The step report copies its numbers from here.
 
+## Realtime channel fix and Day 6 depth check (2026-12-05)
+
+Machine: Linux, Node v24.22.3, run from `patchwork/` on the realtime-channel branch.
+
+| What | Observed result |
+| --- | --- |
+| `npm test` | 172 tests passed in 34 files. No failures or skips. One pre-existing ESLint warning in `src/client/game.tsx`. |
+| `npm run build` | Passed TypeScript, Vite and bundle checks. |
+| Client JavaScript | 88,505 bytes gzipped of 133,120 allowed. |
+| Launch-screen JavaScript | 11,777 bytes gzipped of 15,360 allowed. |
+
+During the live Day 6 check, the open expanded mosaic did not receive a realtime message after a valid extra stitch, then caught up through fallback polling. The installed `@devvit/realtime` 0.15.4 client rejects channel names containing anything other than letters, numbers and underscores; the app was using hyphenated Day_Key channels such as `pw-2026-12-05`. In the live webview, direct use of the bundled `connectRealtime` threw `invalid channel name "pw-2026-12-05"`, while the underscore channel `pw_2026_12_05` received the platform's realtime subscribed acknowledgement and then disconnected cleanly. The current [Devvit realtime overview](https://github.com/reddit/devvit-docs/blob/main/docs/capabilities/realtime/overview.md) documents only the `:` restriction and even shows hyphenated example channels, so this is a docs-versus-installed-runtime disagreement. The code now uses underscore channels such as `pw_2026_12_05` on both publisher and subscriber. The fixed branch was privately uploaded as 0.0.5 with the allowed `npm run deploy` and installed in `r/patchwork_daily_dev` after explicit owner authorization. In the live Day 6 Mosaic_View, valid extra Tile 19 was accepted by the real server and the open view changed from 18/64 to 19/64 in about 0.7 seconds. Instrumentation recorded zero additional `/api/mosaic` fetches between the submission and the update, so the change arrived by realtime push rather than fallback polling. The input was scripted and owner-controlled, so this verifies realtime delivery, not human performance, independent players or simultaneous viewers.
+
 ## Day 6 scored and extra stitches (2026-12-05)
 
 On 2026-12-05 UTC, `u/Sad-Magazine9819` solved assigned 7×7 Tile 0 in the live [Day 6 · Frosty Star Glyph](https://www.reddit.com/r/patchwork_daily_dev/comments/1yd3br1/day_6_frosty_star_glyph/) post. The real Devvit server accepted it as a scored stitch with Solve_Count 1, score 4585, solve time 26.605 seconds against par 122 seconds and 0 mistakes. The same session then solved extra Tile 1; the server accepted it with `kind: "extra"` and Solve_Count 1. Inputs were valid grids submitted through the real webview API, so this is live server evidence rather than human performance evidence. Independent multi-player propagation, moderator actions and flair remain unverified.
