@@ -150,7 +150,7 @@ export type CreditsResponse = {
 };
 
 export type ShareRequest = { readonly nonce: string };
-export type ShareResponse = { readonly commentId: string };
+export type ShareResponse = { readonly commentId: string } | { readonly text: string };
 export type FlairRequest = { readonly optIn: boolean };
 export type FlairResponse = { readonly optIn: boolean };
 export type GhostSeenResponse = Record<string, never>;

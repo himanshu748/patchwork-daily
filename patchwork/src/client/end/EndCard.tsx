@@ -6,7 +6,7 @@ import type { MosaicSnapshot } from '../../shared/wire';
 import { useColourMode, useNow, useReducedMotion } from '../app/hooks';
 import { apiGet, apiPost } from '../lib/api';
 import { formatCountdown, formatDuration } from '../lib/format';
-import { endCardNeedsAssignment, endCardShare, TEXT } from '../lib/messages';
+import { endCardNeedsAssignment, endCardShare, extraNotice, TEXT } from '../lib/messages';
 import type { MosaicState } from '../lib/mosaic-data';
 import { fromSnapshot, withTile } from '../lib/mosaic-data';
 import { drawMosaic, drawTileImage, tileRectInPage } from '../lib/mosaic-canvas';
@@ -34,6 +34,7 @@ export type EndEntry = {
   readonly tileSize: TileSize | null;
   /** Server clock minus device clock, when known. */
   readonly offsetMs: number | null;
+  readonly extraComplete?: true;
 };
 
 function nonce(): string {
@@ -65,11 +66,12 @@ export function EndCard(props: {
   readonly sound: SoundPlayer;
   readonly onStitched: () => void;
   readonly onExtra: (tile: ExtraTile) => void;
+  readonly onExtraComplete: () => void;
   readonly onReassign: () => void;
   readonly onMosaic: () => void;
   readonly onCredits: () => void;
 }) {
-  const { entry, post, sound, onStitched, onExtra, onReassign, onMosaic, onCredits } = props;
+  const { entry, post, sound, onStitched, onExtra, onExtraComplete, onReassign, onMosaic, onCredits } = props;
   const mode = useColourMode();
   const reducedMotion = useReducedMotion();
   const canvas = useRef<HTMLCanvasElement | null>(null);
@@ -78,9 +80,11 @@ export function EndCard(props: {
   const [card, setCard] = useState<ClientResult<EndCardResponse> | null>(null);
   const [cardAt, setCardAt] = useState(0);
   const [extraPending, setExtraPending] = useState(false);
-  const [extraError, setExtraError] = useState(false);
+  const [extraMessage, setExtraMessage] = useState<string | null>(null);
+  const extraComplete = entry.extraComplete === true;
   const [sharePending, setSharePending] = useState(false);
   const [shareNote, setShareNote] = useState<string | null>(null);
+  const [shareText, setShareText] = useState<string | null>(null);
   const [flair, setFlair] = useState<boolean | null>(null);
   const now = useNow(1000);
 
@@ -147,7 +151,7 @@ export function EndCard(props: {
 
   const helpAnother = async (): Promise<void> => {
     setExtraPending(true);
-    setExtraError(false);
+    setExtraMessage(null);
     const res = await apiPost<ExtraResponse>('/api/extra', {}, EXTRA_TIMEOUT_MS);
     setExtraPending(false);
     if (res.ok && res.kind !== 'complete') {
@@ -158,7 +162,11 @@ export function EndCard(props: {
       onReassign();
       return;
     }
-    setExtraError(true);
+    if (res.ok && res.kind === 'complete') {
+      onExtraComplete();
+      return;
+    }
+    setExtraMessage(extraNotice(res));
   };
 
   const share = async (): Promise<void> => {
@@ -166,6 +174,10 @@ export function EndCard(props: {
     setShareNote(null);
     const res = await apiPost<ShareResponse>('/api/share', { nonce: nonce() }, SHARE_TIMEOUT_MS);
     setSharePending(false);
+    if (res.ok && 'text' in res) {
+      setShareText(res.text);
+      return;
+    }
     setShareNote(res.ok ? TEXT.commentPosted : TEXT.commentFailed);
     if (res.ok && entry.dayKey !== null && entry.dayNumber !== null) {
       track('share_comment', { dayKey: entry.dayKey, dayNumber: entry.dayNumber });
@@ -257,23 +269,35 @@ export function EndCard(props: {
             <button type="button" className="button" onClick={onMosaic}>
               View mosaic
             </button>
-            {data?.complete && (
+            {(data?.complete || extraComplete) && (
               <button type="button" className="button" onClick={onCredits}>
                 Credits
               </button>
             )}
-            <button type="button" className="button primary" disabled={extraPending} onClick={() => void helpAnother()}>
+            {!extraComplete && <button type="button" className="button primary" disabled={extraPending} onClick={() => void helpAnother()}>
               Help another tile
-            </button>
-            {extraError && (
+            </button>}
+            {(extraComplete || extraMessage) && (
               <p className="t-s" role="status">
-                {TEXT.extraFailed}
+                {extraComplete ? TEXT.extraComplete : extraMessage}
               </p>
             )}
-            {shareAction === 'show' && (
+            {shareAction === 'show' && shareText === null && (
               <button type="button" className="button" disabled={sharePending} onClick={() => void share()}>
                 Share as comment
               </button>
+            )}
+            {shareText !== null && (
+              <>
+                {!shareNote && !sharePending && <p className="t-s" role="status">{TEXT.shareThreadUnavailable}</p>}
+                <p className="t-s">{TEXT.shareCopy}</p>
+                <textarea className="end-share-text" aria-label="Shareable result text" readOnly rows={6} value={shareText} onFocus={(event) => event.currentTarget.select()} />
+                {shareNote !== TEXT.commentPosted && (
+                  <button type="button" className="button" disabled={sharePending} onClick={() => void share()}>
+                    Try posting again
+                  </button>
+                )}
+              </>
             )}
             {shareAction === 'late' && <p className="t-s">{TEXT.lateShareUnavailable}</p>}
             {shareNote && (

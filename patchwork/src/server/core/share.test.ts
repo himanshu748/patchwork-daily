@@ -38,13 +38,17 @@ async function stitchedUser(u: string): Promise<void> {
   await redis.hSet(K.meta(D), { [M.sticky]: 't1_sticky' });
 }
 
-test('share examples: no result and no stickied comment refuse the share', async () => {
+test('no scored result refuses sharing; no sticky returns spoiler-safe copy text', async () => {
   await seedDay(D);
-  mockComment();
+  const { calls } = mockComment();
   expect(await shareResult('t2_nobody', D, 'nonce-0001')).toEqual({ code: 'NO_RESULT' });
   await stitchedUser('t2_a');
   await redis.hDel(K.meta(D), [M.sticky]);
-  expect(await shareResult('t2_a', D, 'nonce-0002')).toEqual({ code: 'SHARE_FAILED' });
+  const fallback = await shareResult('t2_a', D, 'nonce-0002');
+  expect(fallback).toEqual({ text: expect.stringContaining('Patchwork Day') });
+  expect(await shareResult('t2_a', D, 'nonce-0002')).toEqual(fallback);
+  expect(calls).toHaveLength(0);
+  expect(await redis.hGet(K.userDay(D, 't2_a'), F.share('nonce-0002'))).toBeUndefined();
 });
 
 // Feature: patchwork-daily-mosaic, Property 45: One share comment per tap

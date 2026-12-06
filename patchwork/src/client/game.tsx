@@ -9,7 +9,7 @@ import type { AssignResponse, ClientResult } from '../shared/api';
 import { App } from './app/App';
 import { TEXT } from './lib/messages';
 
-function Crashed(props: { readonly onReload: () => void }) {
+export function Crashed(props: { readonly onReload: () => void }) {
   return (
     <main className="center" role="alert">
       <p className="t-m">{TEXT.somethingWrong}</p>

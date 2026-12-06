@@ -56,8 +56,12 @@ export function watchMosaic(dayKey: string, onSnapshot: (s: MosaicSnapshot) => v
     if (stopped || !visible()) return;
     const res = await apiGet<MosaicSnapshot>('/api/mosaic', MOSAIC_TIMEOUT_MS);
     if (stopped || !visible()) return;
-    if (res.ok) {
-      accept(res);
+    if (res.ok && res.dayKey === dayKey) {
+      if (isNewerSnapshot(held, res)) accept(res);
+      else {
+        failures = 0;
+        onStale(false);
+      }
       return;
     }
     failures += 1;

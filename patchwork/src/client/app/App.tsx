@@ -210,6 +210,11 @@ export function App(props: { readonly initialAssign: Promise<ClientResult<Assign
           sound={sound}
           onStitched={() => setView({ screen: 'end', entry })}
           onExtra={onExtra}
+          onExtraComplete={() => setView(current =>
+            'entry' in current && current.entry.id === entry.id
+              ? { ...current, entry: { ...current.entry, extraComplete: true } }
+              : current
+          )}
           onReassign={reassign}
           onMosaic={() => setView({ screen: 'mosaic', entry })}
           onCredits={() => setView({ screen: 'credits', entry })}

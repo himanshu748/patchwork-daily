@@ -1,4 +1,5 @@
 import { reddit } from '@devvit/web/server';
+import type { ShareResponse } from '../../shared/api';
 import type { DayKey } from '../../shared/daykey';
 import { buildEmojiGrid, composeShareComment } from '../../shared/emoji';
 import { stitchedBy } from './assign';
@@ -9,7 +10,7 @@ import { intOr, rx } from './redisx';
 import { parseResult } from './stitch';
 import { readStreak } from './streak';
 
-export type ShareOutcome = { readonly commentId: string } | { readonly code: 'NO_RESULT' | 'SHARE_FAILED' };
+export type ShareOutcome = ShareResponse | { readonly code: 'NO_RESULT' | 'SHARE_FAILED' };
 
 const NONCE_RE = /^[A-Za-z0-9_-]{8,64}$/;
 const PENDING = '1';
@@ -28,14 +29,12 @@ export async function shareResult(userId: string, d: DayKey, nonce: string): Pro
   const ud = await rx.hGetAll(udKey);
   if (ud[F.scoredDone] === undefined) return { code: 'NO_RESULT' };
   const meta = await readMeta(d);
-  if (!meta?.stickyCommentId) return { code: 'SHARE_FAILED' };
-  if ((await rx.hSetNX(udKey, F.share(nonce), PENDING)) !== 1) {
+  if (!meta) return { code: 'SHARE_FAILED' };
+  if (meta.stickyCommentId && (await rx.hSetNX(udKey, F.share(nonce), PENDING)) !== 1) {
     const existing = await rx.hGet(udKey, F.share(nonce));
     return existing && existing !== PENDING ? { commentId: existing } : { code: 'SHARE_FAILED' };
   }
   try {
-    const username = await reddit.getCurrentUsername();
-    if (!username) return { code: 'SHARE_FAILED' };
     const result = parseResult(ud[F.result]);
     const [snap, streak] = await Promise.all([freshSnapshot(d), readStreak(userId)]);
     const grid = buildEmojiGrid({
@@ -50,6 +49,9 @@ export async function shareResult(userId: string, d: DayKey, nonce: string): Pro
       stitchedMask: snap.stitchedMask,
       myTiles: [...stitchedBy(ud, meta.activeGen)],
     });
+    if (!meta.stickyCommentId) return { text: grid };
+    const username = await reddit.getCurrentUsername();
+    if (!username) return { code: 'SHARE_FAILED' };
     const comment = await reddit.submitComment({
       id: meta.stickyCommentId as `t1_${string}`,
       text: composeShareComment(username, grid),

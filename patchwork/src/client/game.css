@@ -245,6 +245,17 @@
   width: 100%;
 }
 
+.end-share-text {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px solid var(--colour-ink-muted);
+  border-radius: 8px;
+  color: var(--colour-ink);
+  background: transparent;
+  font: inherit;
+}
+
 .toggle {
   display: flex;
   align-items: center;
