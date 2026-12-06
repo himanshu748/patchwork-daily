@@ -34,6 +34,7 @@ export type EndEntry = {
   readonly tileSize: TileSize | null;
   /** Server clock minus device clock, when known. */
   readonly offsetMs: number | null;
+  readonly extraComplete?: true;
 };
 
 function nonce(): string {
@@ -65,11 +66,12 @@ export function EndCard(props: {
   readonly sound: SoundPlayer;
   readonly onStitched: () => void;
   readonly onExtra: (tile: ExtraTile) => void;
+  readonly onExtraComplete: () => void;
   readonly onReassign: () => void;
   readonly onMosaic: () => void;
   readonly onCredits: () => void;
 }) {
-  const { entry, post, sound, onStitched, onExtra, onReassign, onMosaic, onCredits } = props;
+  const { entry, post, sound, onStitched, onExtra, onExtraComplete, onReassign, onMosaic, onCredits } = props;
   const mode = useColourMode();
   const reducedMotion = useReducedMotion();
   const canvas = useRef<HTMLCanvasElement | null>(null);
@@ -79,7 +81,7 @@ export function EndCard(props: {
   const [cardAt, setCardAt] = useState(0);
   const [extraPending, setExtraPending] = useState(false);
   const [extraMessage, setExtraMessage] = useState<string | null>(null);
-  const [extraComplete, setExtraComplete] = useState(false);
+  const extraComplete = entry.extraComplete === true;
   const [sharePending, setSharePending] = useState(false);
   const [shareNote, setShareNote] = useState<string | null>(null);
   const [flair, setFlair] = useState<boolean | null>(null);
@@ -159,7 +161,10 @@ export function EndCard(props: {
       onReassign();
       return;
     }
-    setExtraComplete(res.ok && res.kind === 'complete');
+    if (res.ok && res.kind === 'complete') {
+      onExtraComplete();
+      return;
+    }
     setExtraMessage(extraNotice(res));
   };
 
@@ -267,9 +272,9 @@ export function EndCard(props: {
             {!extraComplete && <button type="button" className="button primary" disabled={extraPending} onClick={() => void helpAnother()}>
               Help another tile
             </button>}
-            {extraMessage && (
+            {(extraComplete || extraMessage) && (
               <p className="t-s" role="status">
-                {extraMessage}
+                {extraComplete ? TEXT.extraComplete : extraMessage}
               </p>
             )}
             {shareAction === 'show' && (
