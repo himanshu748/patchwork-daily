@@ -1,4 +1,4 @@
-import type { ClientErrorCode, EndCardResponse, SubmitAccepted } from '../../shared/api';
+import type { ClientErrorCode, ClientResult, EndCardResponse, ExtraResponse, SubmitAccepted } from '../../shared/api';
 import { isPastMosaic } from './format';
 
 /** Player-facing texts; every string matches design.md "Screens" and "Server error codes". */
@@ -14,6 +14,7 @@ export const TEXT = {
   percentileUnavailable: 'Percentile not available yet.',
   rankingUnavailable: 'Ranking is temporarily unavailable.',
   extraFailed: 'No extra tile could be assigned. Try again.',
+  extraComplete: 'You stitched every tile in this mosaic.',
   commentPosted: 'Comment posted.',
   commentFailed: 'Comment not posted. Try again.',
   lateShareUnavailable: 'This late stitch has no completed daily attempt to share.',
@@ -34,6 +35,11 @@ export function playInstructions(dayKey: string, serverNowMs: number): readonly 
 
 export function endCardNeedsAssignment(code: ClientErrorCode, hasAcceptedStitch: boolean): boolean {
   return code === 'NO_RESULT' && !hasAcceptedStitch;
+}
+
+export function extraNotice(result: ClientResult<ExtraResponse>): string | null {
+  if (result.ok) return result.kind === 'complete' ? TEXT.extraComplete : null;
+  return result.code === 'SCORED_FIRST' ? null : TEXT.extraFailed;
 }
 
 export function endCardShare(

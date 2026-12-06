@@ -6,7 +6,7 @@ import type { MosaicSnapshot } from '../../shared/wire';
 import { useColourMode, useNow, useReducedMotion } from '../app/hooks';
 import { apiGet, apiPost } from '../lib/api';
 import { formatCountdown, formatDuration } from '../lib/format';
-import { endCardNeedsAssignment, endCardShare, TEXT } from '../lib/messages';
+import { endCardNeedsAssignment, endCardShare, extraNotice, TEXT } from '../lib/messages';
 import type { MosaicState } from '../lib/mosaic-data';
 import { fromSnapshot, withTile } from '../lib/mosaic-data';
 import { drawMosaic, drawTileImage, tileRectInPage } from '../lib/mosaic-canvas';
@@ -78,7 +78,8 @@ export function EndCard(props: {
   const [card, setCard] = useState<ClientResult<EndCardResponse> | null>(null);
   const [cardAt, setCardAt] = useState(0);
   const [extraPending, setExtraPending] = useState(false);
-  const [extraError, setExtraError] = useState(false);
+  const [extraMessage, setExtraMessage] = useState<string | null>(null);
+  const [extraComplete, setExtraComplete] = useState(false);
   const [sharePending, setSharePending] = useState(false);
   const [shareNote, setShareNote] = useState<string | null>(null);
   const [flair, setFlair] = useState<boolean | null>(null);
@@ -147,7 +148,7 @@ export function EndCard(props: {
 
   const helpAnother = async (): Promise<void> => {
     setExtraPending(true);
-    setExtraError(false);
+    setExtraMessage(null);
     const res = await apiPost<ExtraResponse>('/api/extra', {}, EXTRA_TIMEOUT_MS);
     setExtraPending(false);
     if (res.ok && res.kind !== 'complete') {
@@ -158,7 +159,8 @@ export function EndCard(props: {
       onReassign();
       return;
     }
-    setExtraError(true);
+    setExtraComplete(res.ok && res.kind === 'complete');
+    setExtraMessage(extraNotice(res));
   };
 
   const share = async (): Promise<void> => {
@@ -257,17 +259,17 @@ export function EndCard(props: {
             <button type="button" className="button" onClick={onMosaic}>
               View mosaic
             </button>
-            {data?.complete && (
+            {(data?.complete || extraComplete) && (
               <button type="button" className="button" onClick={onCredits}>
                 Credits
               </button>
             )}
-            <button type="button" className="button primary" disabled={extraPending} onClick={() => void helpAnother()}>
+            {!extraComplete && <button type="button" className="button primary" disabled={extraPending} onClick={() => void helpAnother()}>
               Help another tile
-            </button>
-            {extraError && (
+            </button>}
+            {extraMessage && (
               <p className="t-s" role="status">
-                {TEXT.extraFailed}
+                {extraMessage}
               </p>
             )}
             {shareAction === 'show' && (

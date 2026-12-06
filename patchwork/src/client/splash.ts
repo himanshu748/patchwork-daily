@@ -1,7 +1,7 @@
 import './tokens.css';
 import './launch.css';
 
-import { context, requestExpandedMode } from '@devvit/web/client';
+import { context, navigateTo, requestExpandedMode } from '@devvit/web/client';
 import type { MosaicSnapshot } from '../shared/wire';
 import { decodePostWire } from '../shared/wire';
 import { apiGet } from './lib/api';
@@ -52,6 +52,11 @@ export function bootLaunch(): void {
 
   play.addEventListener('click', (event) => {
     requestExpandedMode(event, 'game');
+  });
+  const support = byId<HTMLAnchorElement>('support');
+  support?.addEventListener('click', (event) => {
+    event.preventDefault();
+    navigateTo(support.href);
   });
   watchMode(render);
   window.addEventListener('resize', render);

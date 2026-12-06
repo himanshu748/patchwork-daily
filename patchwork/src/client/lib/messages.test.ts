@@ -1,5 +1,10 @@
 import { expect, test } from 'vitest';
-import { endCardNeedsAssignment, endCardShare, playInstructions, TEXT } from './messages';
+import { endCardNeedsAssignment, endCardShare, extraNotice, playInstructions, TEXT } from './messages';
+
+test('stitching all tiles is a completion, not a failed assignment', () => {
+  expect(extraNotice({ ok: true, kind: 'complete' })).toBe(TEXT.extraComplete);
+  expect(extraNotice({ ok: false, code: 'NETWORK', message: 'offline', retry: true })).toBe(TEXT.extraFailed);
+});
 
 test('the archive notice starts at the UTC cutoff for any tile from the closed day', () => {
   const midnight = Date.UTC(2026, 11, 2);
