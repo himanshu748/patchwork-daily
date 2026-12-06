@@ -84,6 +84,7 @@ export function EndCard(props: {
   const extraComplete = entry.extraComplete === true;
   const [sharePending, setSharePending] = useState(false);
   const [shareNote, setShareNote] = useState<string | null>(null);
+  const [shareText, setShareText] = useState<string | null>(null);
   const [flair, setFlair] = useState<boolean | null>(null);
   const now = useNow(1000);
 
@@ -173,6 +174,10 @@ export function EndCard(props: {
     setShareNote(null);
     const res = await apiPost<ShareResponse>('/api/share', { nonce: nonce() }, SHARE_TIMEOUT_MS);
     setSharePending(false);
+    if (res.ok && 'text' in res) {
+      setShareText(res.text);
+      return;
+    }
     setShareNote(res.ok ? TEXT.commentPosted : TEXT.commentFailed);
     if (res.ok && entry.dayKey !== null && entry.dayNumber !== null) {
       track('share_comment', { dayKey: entry.dayKey, dayNumber: entry.dayNumber });
@@ -277,10 +282,16 @@ export function EndCard(props: {
                 {extraComplete ? TEXT.extraComplete : extraMessage}
               </p>
             )}
-            {shareAction === 'show' && (
+            {shareAction === 'show' && shareText === null && (
               <button type="button" className="button" disabled={sharePending} onClick={() => void share()}>
                 Share as comment
               </button>
+            )}
+            {shareText !== null && (
+              <>
+                <p className="t-s" role="status">{TEXT.shareCopy}</p>
+                <textarea className="end-share-text" aria-label="Shareable result text" readOnly rows={6} value={shareText} onFocus={(event) => event.currentTarget.select()} />
+              </>
             )}
             {shareAction === 'late' && <p className="t-s">{TEXT.lateShareUnavailable}</p>}
             {shareNote && (

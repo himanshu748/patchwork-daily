@@ -17,6 +17,7 @@ export const TEXT = {
   extraComplete: 'You stitched every tile in this mosaic.',
   commentPosted: 'Comment posted.',
   commentFailed: 'Comment not posted. Try again.',
+  shareCopy: 'Copy your result to share it.',
   lateShareUnavailable: 'This late stitch has no completed daily attempt to share.',
   scoreUnavailable: 'Score could not be computed for this solve.',
   dayEnded: 'This day ended before your solve, so it was not scored.',

@@ -229,7 +229,7 @@ apiRoutes.post('/share', async (c) => {
     if (!d) return fail(c, 'NOT_A_PATCHWORK_POST', 'post has no Day_Key');
     const res = await shareResult(userId, d, nonce);
     if ('code' in res) return fail(c, res.code, 'share refused');
-    return ok<ShareResponse>(c, { commentId: res.commentId });
+    return ok<ShareResponse>(c, res);
   } catch (error) {
     return logged(c, 'share', 'SHARE_FAILED', d, error);
   }
