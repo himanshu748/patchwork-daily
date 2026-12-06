@@ -18,6 +18,7 @@ export const TEXT = {
   commentPosted: 'Comment posted.',
   commentFailed: 'Comment not posted. Try again.',
   shareCopy: 'Copy your result to share it.',
+  shareThreadUnavailable: 'Not posted — the discussion thread isn’t up yet.',
   lateShareUnavailable: 'This late stitch has no completed daily attempt to share.',
   scoreUnavailable: 'Score could not be computed for this solve.',
   dayEnded: 'This day ended before your solve, so it was not scored.',

@@ -289,8 +289,14 @@ export function EndCard(props: {
             )}
             {shareText !== null && (
               <>
-                <p className="t-s" role="status">{TEXT.shareCopy}</p>
+                {!shareNote && !sharePending && <p className="t-s" role="status">{TEXT.shareThreadUnavailable}</p>}
+                <p className="t-s">{TEXT.shareCopy}</p>
                 <textarea className="end-share-text" aria-label="Shareable result text" readOnly rows={6} value={shareText} onFocus={(event) => event.currentTarget.select()} />
+                {shareNote !== TEXT.commentPosted && (
+                  <button type="button" className="button" disabled={sharePending} onClick={() => void share()}>
+                    Try posting again
+                  </button>
+                )}
               </>
             )}
             {shareAction === 'late' && <p className="t-s">{TEXT.lateShareUnavailable}</p>}

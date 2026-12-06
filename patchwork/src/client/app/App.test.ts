@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { expect, test, vi } from 'vitest';
 import type { AssignResponse, ClientResult, EndCardResponse } from '../../shared/api';
 
+const { postShare } = vi.hoisted(() => ({ postShare: vi.fn() }));
 const copyText = '🟩⬜\nPatchwork Day 1 · 5×5';
 const endCard: EndCardResponse = {
   result: null, scoreNote: 'ok', canShare: true, rank: { status: 'unavailable' },
@@ -21,7 +22,7 @@ vi.mock('../lib/api', () => ({
     ? { ok: true, ...endCard }
     : { ok: false, code: 'NETWORK' },
   apiPost: async (path: string) => path === '/api/share'
-    ? { ok: true, text: copyText }
+    ? postShare()
     : { ok: true, kind: 'complete' },
 }));
 
@@ -66,13 +67,23 @@ test('the completed tile queue remains closed after visiting Credits', async () 
 });
 
 test('a missing sticky turns score sharing into a selectable copy field', async () => {
+  postShare.mockReset()
+    .mockResolvedValueOnce({ ok: true, text: copyText })
+    .mockResolvedValueOnce({ ok: true, commentId: 't1_shared' });
   await withEndCard(async (container, button) => {
     expect(button('Share as comment')).toBeDefined();
     await act(async () => button('Share as comment')?.click());
     const text = container.querySelector('textarea');
     expect(text?.value).toBe(copyText);
     expect(text?.readOnly).toBe(true);
-    expect(container.querySelector('[role="status"]')?.textContent).toBe('Copy your result to share it.');
+    expect(container.textContent).toContain('Copy your result to share it.');
+    expect(container.querySelector('[role="status"]')?.textContent).toBe('Not posted — the discussion thread isn’t up yet.');
     expect(button('Share as comment')).toBeUndefined();
+    expect(button('Try posting again')).toBeDefined();
+    await act(async () => button('Try posting again')?.click());
+    expect(postShare).toHaveBeenCalledTimes(2);
+    expect(container.querySelector('[role="status"]')?.textContent).toBe('Comment posted.');
+    expect(container.querySelector('textarea')?.value).toBe(copyText);
+    expect(button('Try posting again')).toBeUndefined();
   });
 });
