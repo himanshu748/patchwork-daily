@@ -1,7 +1,7 @@
 # Patchwork Daily
 
 A cooperative Reddit nonogram: solve a tile to reveal part of the daily mosaic.
-[Open the current judge post](https://www.reddit.com/r/patchwork_daily_dev/comments/1yd3br1/day_6_frosty_star_glyph/).
+[Open the current judge post](https://www.reddit.com/r/patchwork_daily_dev/comments/1ydvvjn/day_7_hollow_flying_geese/).
 [Judge proof and limits](PROOF.md).
 
 Patchwork is a daily cooperative nonogram for Reddit. Each player solves a small
@@ -16,5 +16,5 @@ Latest live evidence: valid scripted owner-test submissions completed the live D
 - [Submitted Reddit Game of the Day entry](https://devpost.com/software/patchwork-daily)
 
 Patchwork is installed on [r/patchwork_daily_dev](https://www.reddit.com/r/patchwork_daily_dev/).
-Use the [current judge post](https://www.reddit.com/r/patchwork_daily_dev/comments/1yd3br1/day_6_frosty_star_glyph/);
+Use the [current judge post](https://www.reddit.com/r/patchwork_daily_dev/comments/1ydvvjn/day_7_hollow_flying_geese/);
 the app is not listed in the app directory.
