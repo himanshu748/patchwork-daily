@@ -5,22 +5,10 @@ Patchwork is a daily cooperative nonogram built as a
 contains one hidden 8×8 mosaic of 64 tiles. A player solves one tile from its row
 and column clues to reveal that part of the shared image.
 
-## Status
-
-On 2026-11-30 the app was registered as `patchwork-daily` and privately uploaded as v0.0.1. The app page is https://developers.reddit.com/apps/patchwork-daily and the playtest subreddit is https://www.reddit.com/r/patchwork_daily_dev .
-
-The install trigger created the post "Day 1 · Orchard Flying Geese" at 03:18 UTC: https://www.reddit.com/r/patchwork_daily_dev/comments/1y8xh5z/ . In the real webview the owner account was assigned a 5 by 5 tile with row clues 0 0 1 1 3 and column clues 0 0 1 1 3, and the first-move instruction was visible. Filling the five correct squares was accepted by the server. The end card showed "1/64 stitched", score 883, time 1:10 against par 1:02, 0 mistakes, rank #1 of 1, streak 1 and "Not enough solves yet to compare". "Share as comment" returned "Comment posted." The post's comment count became 2 with one reply under the app's stickied comment. "View mosaic" opened the Day 1 mosaic at 1/64 with the heat overlay toggle.
-
-Inputs were scripted pointer events in the real webview. A second owner test account is documented in [the judge proof](../PROOF.md), public daily rollover posts through Day 5 are documented in the [verification record](docs/verification.md), and an [edited native Day 5 stitch capture](docs/patchwork-day5-native-demo.mp4) records a server-confirmed solve. On Day 6 the live server accepted valid scripted owner-test submissions through 64/64 stitched and `complete=true`; the completion evidence and exact limits are in [the judge proof](../PROOF.md). Cross-client realtime propagation is verified between simultaneous visible viewers using the same owner account. Not yet observed: moderator actions and flair.
-
-## Submission status
-
-Patchwork Daily was submitted to Reddit's Game of the Day hackathon on Devpost on 2026-11-30: https://devpost.com/software/patchwork-daily . The demo subreddit https://www.reddit.com/r/patchwork_daily_dev is public. The test post given to judges is https://www.reddit.com/r/patchwork_daily_dev/comments/1y8xh5z/day_1_orchard_flying_geese/ . The Devpost entry did not opt into the special prizes. The app is a private upload and is not published for review. An [edited native Day 5 stitch capture](docs/patchwork-day5-native-demo.mp4) is in the repository; the Devpost entry links the hosted 53-second demo at https://youtu.be/MIU9nBUMNAQ .
-
 ## Play a tile
 
 1. Open [today's puzzle in the public subreddit](https://www.reddit.com/r/patchwork_daily_dev/new/)
-   or [the submitted Day 1 post](https://www.reddit.com/r/patchwork_daily_dev/comments/1y8xh5z/day_1_orchard_flying_geese/)
+   or [the public subreddit](https://www.reddit.com/r/patchwork_daily_dev/)
    and choose **Play**. The numbers beside a row or column
    give the lengths of its filled runs in order. For example, `2 1` means a run
    of two filled cells, at least one gap, then a single filled cell.
