@@ -35,3 +35,7 @@ Open `http://localhost:5191/splash.html` or `http://localhost:5191/game.html` fo
 - **Architecture:** Pure deterministic TypeScript generator, tile slicer, and uniqueness-verifying nonogram solver in `patchwork/src/shared/`; Hono + Devvit Redis + Devvit Realtime server in `patchwork/src/server/`; lightweight framework-free inline launch canvas (`splash.html`, <= 15 KB gz) and React expanded client (`game.html`, <= 130 KB total JS gz) in `patchwork/src/client/`.
 - **Daily automation & integrity:** A scheduled UTC midnight job generates each day's quilt motif, slices it into 64 uniquely solvable tiles, and publishes the post automatically. Every tile submission is validated on the server before stitching, broadcasting live updates via Devvit Realtime with periodic fallback refresh.
 - **Verification & links:** Exact live Reddit records (including completed 64/64 Day 6 mosaic and two-window realtime propagation captures), app playtest steps, and caveats live in [PROOF.md](PROOF.md), [`patchwork/README.md`](patchwork/README.md), and [the verification record](patchwork/docs/verification.md).
+
+## License
+
+MIT © Himanshu Kumar ([LICENSE](LICENSE)). The app in `patchwork/` started from the Reddit Devvit template; that template's BSD-3-Clause notice is kept in [`patchwork/LICENSE-devvit-template.md`](patchwork/LICENSE-devvit-template.md).

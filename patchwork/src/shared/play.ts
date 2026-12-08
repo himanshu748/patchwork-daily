@@ -31,7 +31,14 @@ export type PlayAction =
   | { readonly type: 'cancelPress' }
   | { readonly type: 'key'; readonly key: 'Space' | 'KeyX' | 'Backspace' | 'Delete'; readonly cell: number }
   | { readonly type: 'markMode'; readonly on: boolean }
-  | { readonly type: 'reset'; readonly cells: Uint8Array };
+  | { readonly type: 'reset'; readonly cells: Uint8Array }
+  /** Restores the grid from before the last finished edit (a tap, a key, or a whole drag). */
+  | { readonly type: 'undo' }
+  /** Empties every Cell; Undo brings the grid back. */
+  | { readonly type: 'clear' };
+
+/** How many finished edits Undo can step back through. */
+export const UNDO_LIMIT = 100;
 
 export interface DragState {
   readonly start: number;
@@ -54,12 +61,14 @@ export interface PlayState {
   /** Set once, on the first state in which every line matches its Clue (Req 10.8). */
   readonly submit: boolean;
   readonly drag: DragState | null;
+  /** Grids from before each finished edit, oldest first, for Undo. */
+  readonly history: readonly Uint8Array[];
 }
 
 export function initialPlayState(size: TileSize, cells?: Uint8Array, markMode = false): PlayState {
   const initial = cells ?? new Uint8Array(size * size);
   if (initial.length !== size * size) throw new RangeError(`Play grid must have ${size * size} Cells`);
-  return { size, cells: initial.slice(), markMode, locked: false, submit: false, drag: null };
+  return { size, cells: initial.slice(), markMode, locked: false, submit: false, drag: null, history: [] };
 }
 
 /** Sets `submit` exactly once, on the first state in which every line matches; that state locks the grid. */
@@ -72,7 +81,7 @@ function finish(state: PlayState, clues: Clues | undefined): PlayState {
   return state;
 }
 
-export function playReducer(state: PlayState, action: PlayAction, clues?: Clues): PlayState {
+function applyAction(state: PlayState, action: PlayAction, clues?: Clues): PlayState {
   const n = state.size;
   const valid = (cell: number): boolean => Number.isInteger(cell) && cell >= 0 && cell < n * n;
 
@@ -131,6 +140,10 @@ export function playReducer(state: PlayState, action: PlayAction, clues?: Clues)
       }
       return finish({ ...state, cells, drag: { ...d, axis } }, clues);
     }
+    case 'undo':
+    case 'clear':
+      // Handled by playReducer, which owns the Undo history.
+      return state;
     case 'cancelPress':
       // A canceled pointer never completes a pending tap. Applied drag edits keep their result.
       return state.drag === null ? state : { ...state, drag: null };
@@ -153,4 +166,39 @@ export function playReducer(state: PlayState, action: PlayAction, clues?: Clues)
       return finish({ ...state, cells }, clues);
     }
   }
+}
+
+function sameCells(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
+function remember(history: readonly Uint8Array[], cells: Uint8Array): readonly Uint8Array[] {
+  const next = [...history, cells.slice()];
+  return next.length > UNDO_LIMIT ? next.slice(next.length - UNDO_LIMIT) : next;
+}
+
+export function playReducer(state: PlayState, action: PlayAction, clues?: Clues): PlayState {
+  if (action.type === 'undo' || action.type === 'clear') {
+    if (state.locked || state.drag !== null) return state;
+    if (action.type === 'undo') {
+      const previous = state.history[state.history.length - 1];
+      if (!previous) return state;
+      return finish({ ...state, cells: previous.slice(), history: state.history.slice(0, -1) }, clues);
+    }
+    if (state.cells.every((v) => v === 0)) return state;
+    return finish(
+      { ...state, cells: new Uint8Array(state.cells.length), history: remember(state.history, state.cells) },
+      clues,
+    );
+  }
+  const next = applyAction(state, action, clues);
+  if (next === state || action.type === 'reset' || action.type === 'markMode') return next;
+  // A finished edit is a tap, a key, or the end of a press (release or cancel). Drag steps in between are not.
+  const finished = (state.drag === null && next.drag === null) || (state.drag !== null && next.drag === null);
+  if (!finished) return next;
+  const before = state.drag !== null ? state.drag.before : state.cells;
+  if (sameCells(before, next.cells)) return next;
+  return { ...next, history: remember(state.history, before) };
 }
