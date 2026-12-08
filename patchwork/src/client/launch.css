@@ -28,3 +28,8 @@
 .launch-play {
   min-width: 160px;
 }
+
+#support {
+  color: var(--colour-ink-muted);
+  text-underline-offset: 2px;
+}

@@ -22,6 +22,15 @@
   padding: var(--space-3) 4px;
 }
 
+.play-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 420px;
+}
+
 .play-bar {
   display: flex;
   align-items: center;
@@ -100,6 +109,11 @@
 }
 .cell.filled {
   background: var(--colour-ink);
+}
+@media (hover: hover) {
+  .cell:not(.filled):hover {
+    background: var(--colour-placeholder);
+  }
 }
 .cell:focus-visible {
   position: relative;
@@ -197,6 +211,27 @@
   width: 100%;
   max-width: 420px;
   text-align: center;
+}
+
+@media (min-width: 780px) {
+  .end {
+    display: grid;
+    grid-template-columns: minmax(320px, 420px) minmax(320px, 420px);
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    min-height: 100vh;
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .end-canvas {
+    width: 100%;
+  }
+
+  .end-body {
+    gap: var(--space-3);
+    max-width: none;
+  }
 }
 
 .end-score {
@@ -334,7 +369,7 @@
 
 .mosaic-canvas {
   display: block;
-  width: min(100%, 360px);
+  width: min(100%, 480px, calc(100vh - 230px));
   aspect-ratio: 1;
   border-radius: var(--radius);
   background: var(--colour-placeholder);

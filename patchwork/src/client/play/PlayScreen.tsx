@@ -159,9 +159,24 @@ export function PlayScreen(props: {
   const layout = playLayout(size, viewport);
   const cells = state.cells;
 
+  const tileBadge =
+    session.kind === 'extra'
+      ? 'Extra tile'
+      : session.kind === 'practice'
+        ? 'Guest practice'
+        : session.kind === 'late'
+          ? 'Past mosaic'
+          : null;
+
   return (
     <main className="play" aria-busy={submitting}>
-      {playInstructions(session.dayKey, serverNow).map(text => <p key={text} className="play-first-move t-s">{text}</p>)}
+      <div className="play-head">
+        <span className="t-s t-bold">
+          Day {session.dayNumber} · Tile {tile.index + 1}/64
+        </span>
+        {tileBadge && <span className="t-xs t-muted">{tileBadge}</span>}
+      </div>
+      {playInstructions(session.dayKey, serverNow).map(text => <p key={text} className="play-first-move t-s t-muted">{text}</p>)}
       <div className="play-bar">
         <span className="t-m t-mono" aria-label="Solve time">
           {formatDuration(elapsed)}

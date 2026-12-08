@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { KeyboardEvent, PointerEvent } from 'react';
+import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import type { TileSize } from '../../shared/daykey';
 import type { Direction, PlayAction } from '../../shared/play';
 import { moveFocus } from '../../shared/play';
@@ -40,6 +40,7 @@ export interface GridProps {
   readonly onPointerMove: (e: PointerEvent<HTMLDivElement>) => void;
   readonly onPointerUp: (e: PointerEvent<HTMLDivElement>) => void;
   readonly onPointerCancel: (e: PointerEvent<HTMLDivElement>) => void;
+  readonly onContextMenu: (e: MouseEvent<HTMLDivElement>) => void;
   readonly onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => void;
 }
 
@@ -129,6 +130,14 @@ export function useCellInput(
     },
     onPointerUp: end,
     onPointerCancel: end,
+    onContextMenu: (e) => {
+      const cell = cellAt(e.clientX, e.clientY);
+      if (cell < 0) return;
+      e.preventDefault();
+      optsRef.current.onInput();
+      if (optsRef.current.disabled) return;
+      dispatch({ type: 'key', key: 'KeyX', cell });
+    },
     onKeyDown: (e) => {
       const dir = ARROWS[e.key];
       const key = CELL_KEYS[e.key];
