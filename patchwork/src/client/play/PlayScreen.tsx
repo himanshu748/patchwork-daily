@@ -54,8 +54,10 @@ export function PlayScreen(props: {
   readonly onToggleSound: () => void;
   readonly onAccepted: (accepted: SubmitAccepted, from: DOMRect, pixels: Uint8Array) => void;
   readonly onNewTile: () => void;
+  /** Which of the 64 slots were already stitched when the post loaded, if known. */
+  readonly stitched?: readonly boolean[] | null;
 }) {
-  const { session, soundOn, onToggleSound, onAccepted, onNewTile } = props;
+  const { session, soundOn, onToggleSound, onAccepted, onNewTile, stitched = null } = props;
   const { tile } = session;
   const size = tile.size;
   const clueId = useId();
@@ -171,6 +173,7 @@ export function PlayScreen(props: {
   return (
     <main className="play" aria-busy={submitting}>
       <div className="play-head">
+        <MiniMosaic index={tile.index} stitched={stitched} />
         <span className="t-s t-bold">
           Day {session.dayNumber} · Tile {tile.index + 1}/64
         </span>
@@ -267,6 +270,25 @@ export function PlayScreen(props: {
         </div>
       </div>
 
+      <div className="play-edit">
+        <button
+          type="button"
+          className="button"
+          disabled={state.locked || state.history.length === 0}
+          onClick={() => dispatch({ type: 'undo' })}
+        >
+          Undo
+        </button>
+        <button
+          type="button"
+          className="button"
+          disabled={state.locked || cells.every((v) => v === 0)}
+          onClick={() => dispatch({ type: 'clear' })}
+        >
+          Clear
+        </button>
+      </div>
+
       <div className="play-notice" role="status" aria-live="polite">
         {notice && (
           <>
@@ -280,5 +302,27 @@ export function PlayScreen(props: {
         )}
       </div>
     </main>
+  );
+}
+
+/** A small 8 by 8 map of the day's mosaic with the player's slot pulsing, so the shared picture is visible while solving. */
+export function MiniMosaic(props: { readonly index: number; readonly stitched: readonly boolean[] | null }) {
+  const { index, stitched } = props;
+  const row = Math.floor(index / 8) + 1;
+  const col = (index % 8) + 1;
+  return (
+    <div
+      className="mini-mosaic"
+      role="img"
+      aria-label={`Your tile is row ${row}, column ${col} of the 8 by 8 mosaic`}
+      data-testid="mini-mosaic"
+    >
+      {Array.from({ length: 64 }, (_, i) => (
+        <span
+          key={i}
+          className={i === index ? 'mini-slot mine' : stitched?.[i] ? 'mini-slot stitched' : 'mini-slot'}
+        />
+      ))}
+    </div>
   );
 }

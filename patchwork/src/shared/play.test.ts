@@ -291,3 +291,47 @@ function equalRunsAll(cells: Uint8Array, grid: Uint8Array): boolean {
 }
 
 export type { Clue };
+
+describe('undo and clear', () => {
+  it('undo steps back one finished edit at a time, treating a whole drag as one edit', () => {
+    let s = initialPlayState(5);
+    s = playReducer(s, { type: 'tap', cell: 0 });
+    s = playReducer(s, { type: 'press', cell: 5 });
+    s = playReducer(s, { type: 'dragTo', cell: 6 });
+    s = playReducer(s, { type: 'dragTo', cell: 7 });
+    s = playReducer(s, { type: 'release' });
+    expect(Array.from(s.cells.slice(0, 8))).toEqual([1, 0, 0, 0, 0, 1, 1, 1]);
+    expect(s.history).toHaveLength(2);
+    s = playReducer(s, { type: 'undo' });
+    expect(Array.from(s.cells.slice(0, 8))).toEqual([1, 0, 0, 0, 0, 0, 0, 0]);
+    s = playReducer(s, { type: 'undo' });
+    expect(s.cells.every((v) => v === 0)).toBe(true);
+    expect(playReducer(s, { type: 'undo' })).toBe(s);
+  });
+
+  it('clear empties the grid and undo restores it', () => {
+    let s = initialPlayState(5);
+    s = playReducer(s, { type: 'key', key: 'Space', cell: 3 });
+    s = playReducer(s, { type: 'key', key: 'KeyX', cell: 4 });
+    const before = Array.from(s.cells);
+    s = playReducer(s, { type: 'clear' });
+    expect(s.cells.every((v) => v === 0)).toBe(true);
+    s = playReducer(s, { type: 'undo' });
+    expect(Array.from(s.cells)).toEqual(before);
+    const empty = initialPlayState(5);
+    expect(playReducer(empty, { type: 'clear' })).toBe(empty);
+  });
+
+  it('undo and clear do nothing while the grid is locked for submission', () => {
+    const locked = { ...playReducer(initialPlayState(5), { type: 'tap', cell: 0 }), locked: true };
+    expect(playReducer(locked, { type: 'undo' })).toBe(locked);
+    expect(playReducer(locked, { type: 'clear' })).toBe(locked);
+  });
+
+  it('mark-mode toggles and no-op taps do not add undo steps', () => {
+    let s = initialPlayState(5);
+    s = playReducer(s, { type: 'markMode', on: true });
+    s = playReducer(s, { type: 'markMode', on: false });
+    expect(s.history).toHaveLength(0);
+  });
+});

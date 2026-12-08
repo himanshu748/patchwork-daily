@@ -196,6 +196,7 @@ export function App(props: { readonly initialAssign: Promise<ClientResult<Assign
           }}
           onAccepted={(accepted, from, pixels) => onAccepted(session, accepted, from, pixels)}
           onNewTile={reassign}
+          stitched={post && post.dayKey === session.dayKey ? post.tiles.map(Boolean) : null}
         />
       );
     }
